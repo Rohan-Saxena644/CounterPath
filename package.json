@@ -11,6 +11,7 @@
     "test": "vitest run",
     "check": "tsc --noEmit",
     "example": "node scripts/example.ts",
+    "benchmark": "node benchmarks/run.ts",
     "verify:evidence": "node scripts/verify.ts",
     "export:examples": "node scripts/export.ts",
     "demo:context": "node scripts/context-demo.ts"
