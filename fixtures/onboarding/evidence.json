@@ -1,0 +1,1335 @@
+{
+  "id": "71d5dcdcb11d16b0673283dd34acab062f6bf4a6fa845d5f4c29d0a563128f1a",
+  "digest": "cd9b14fd973b1e198abdf4bff0d91fd585a65558fbc0e363bba3156641d68e7f",
+  "version": "0.1.0",
+  "model": {
+    "schema": 1,
+    "id": "onboarding",
+    "actors": [
+      "HR",
+      "IT",
+      "Facilities",
+      "Automation"
+    ],
+    "domains": {
+      "identity": [
+        false,
+        true
+      ],
+      "authorized": [
+        false,
+        true
+      ],
+      "account": [
+        false,
+        true
+      ],
+      "equipment": [
+        false,
+        true
+      ],
+      "finished": [
+        false,
+        true
+      ]
+    },
+    "initial": {
+      "identity": false,
+      "authorized": false,
+      "account": false,
+      "equipment": false,
+      "finished": false
+    },
+    "actions": [
+      {
+        "id": "Identify",
+        "actor": "HR",
+        "guard": {
+          "op": "and",
+          "args": [
+            {
+              "op": "not",
+              "args": [
+                {
+                  "field": "finished"
+                }
+              ]
+            },
+            {
+              "op": "not",
+              "args": [
+                {
+                  "field": "identity"
+                }
+              ]
+            }
+          ]
+        },
+        "set": {
+          "identity": true
+        }
+      },
+      {
+        "id": "Authorize",
+        "actor": "HR",
+        "guard": {
+          "op": "and",
+          "args": [
+            {
+              "op": "not",
+              "args": [
+                {
+                  "field": "finished"
+                }
+              ]
+            },
+            {
+              "field": "identity"
+            },
+            {
+              "op": "not",
+              "args": [
+                {
+                  "field": "authorized"
+                }
+              ]
+            }
+          ]
+        },
+        "set": {
+          "authorized": true
+        }
+      },
+      {
+        "id": "Provision",
+        "actor": "IT",
+        "guard": {
+          "op": "and",
+          "args": [
+            {
+              "op": "not",
+              "args": [
+                {
+                  "field": "finished"
+                }
+              ]
+            },
+            {
+              "field": "authorized"
+            },
+            {
+              "field": "equipment"
+            },
+            {
+              "op": "not",
+              "args": [
+                {
+                  "field": "account"
+                }
+              ]
+            }
+          ]
+        },
+        "set": {
+          "account": true
+        }
+      },
+      {
+        "id": "Equip",
+        "actor": "Facilities",
+        "guard": {
+          "op": "and",
+          "args": [
+            {
+              "op": "not",
+              "args": [
+                {
+                  "field": "finished"
+                }
+              ]
+            },
+            {
+              "field": "account"
+            },
+            {
+              "op": "not",
+              "args": [
+                {
+                  "field": "equipment"
+                }
+              ]
+            }
+          ]
+        },
+        "set": {
+          "equipment": true
+        }
+      },
+      {
+        "id": "Finish",
+        "actor": "Automation",
+        "guard": {
+          "op": "and",
+          "args": [
+            {
+              "op": "not",
+              "args": [
+                {
+                  "field": "finished"
+                }
+              ]
+            },
+            {
+              "field": "identity"
+            },
+            {
+              "op": "not",
+              "args": [
+                {
+                  "field": "authorized"
+                }
+              ]
+            }
+          ]
+        },
+        "set": {
+          "finished": true
+        }
+      }
+    ],
+    "policies": [
+      {
+        "id": "ReadyBeforeFinish",
+        "version": 1,
+        "rule": {
+          "op": "implies",
+          "args": [
+            {
+              "field": "finished"
+            },
+            {
+              "op": "and",
+              "args": [
+                {
+                  "field": "identity"
+                },
+                {
+                  "field": "authorized"
+                },
+                {
+                  "field": "account"
+                },
+                {
+                  "field": "equipment"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    ],
+    "complete": {
+      "field": "finished"
+    },
+    "assumptions": [
+      "A premature close can race HR authorization. After authorization, the legacy close path is disabled."
+    ],
+    "unknown": []
+  },
+  "request": {
+    "scenario": "onboarding",
+    "options": {
+      "amount": 8000,
+      "edited": 24000,
+      "threshold": 20000,
+      "security": false,
+      "self": false,
+      "retry": false,
+      "split": false,
+      "circular": true
+    },
+    "depth": 32,
+    "rules": [],
+    "source": null
+  },
+  "provenance": null,
+  "result": {
+    "classification": "VIOLATION_FOUND",
+    "exhaustive": true,
+    "bounds": {
+      "states": 10000,
+      "depth": 32,
+      "transitions": 100000,
+      "findings": 12
+    },
+    "cuts": [],
+    "states": 4,
+    "discovered": 4,
+    "transitions": 3,
+    "duplicates": 0,
+    "peak": 2,
+    "depth": 2,
+    "findings": [
+      {
+        "id": "ReadyBeforeFinish",
+        "initial": {
+          "identity": false,
+          "authorized": false,
+          "account": false,
+          "equipment": false,
+          "finished": false
+        },
+        "steps": [
+          {
+            "id": "Identify",
+            "actor": "HR",
+            "guard": {
+              "op": "and",
+              "args": [
+                {
+                  "op": "not",
+                  "args": [
+                    {
+                      "field": "finished"
+                    }
+                  ]
+                },
+                {
+                  "op": "not",
+                  "args": [
+                    {
+                      "field": "identity"
+                    }
+                  ]
+                }
+              ]
+            },
+            "enabled": true,
+            "changes": [
+              {
+                "field": "identity",
+                "from": false,
+                "to": true
+              }
+            ]
+          },
+          {
+            "id": "Finish",
+            "actor": "Automation",
+            "guard": {
+              "op": "and",
+              "args": [
+                {
+                  "op": "not",
+                  "args": [
+                    {
+                      "field": "finished"
+                    }
+                  ]
+                },
+                {
+                  "field": "identity"
+                },
+                {
+                  "op": "not",
+                  "args": [
+                    {
+                      "field": "authorized"
+                    }
+                  ]
+                }
+              ]
+            },
+            "enabled": true,
+            "changes": [
+              {
+                "field": "finished",
+                "from": false,
+                "to": true
+              }
+            ]
+          }
+        ],
+        "final": {
+          "identity": true,
+          "authorized": false,
+          "account": false,
+          "equipment": false,
+          "finished": true
+        }
+      }
+    ],
+    "omitted": 0,
+    "stranded": 3,
+    "deadlocks": 1,
+    "deadlock": {
+      "initial": {
+        "identity": false,
+        "authorized": false,
+        "account": false,
+        "equipment": false,
+        "finished": false
+      },
+      "steps": [
+        {
+          "id": "Identify",
+          "actor": "HR",
+          "guard": {
+            "op": "and",
+            "args": [
+              {
+                "op": "not",
+                "args": [
+                  {
+                    "field": "finished"
+                  }
+                ]
+              },
+              {
+                "op": "not",
+                "args": [
+                  {
+                    "field": "identity"
+                  }
+                ]
+              }
+            ]
+          },
+          "enabled": true,
+          "changes": [
+            {
+              "field": "identity",
+              "from": false,
+              "to": true
+            }
+          ]
+        },
+        {
+          "id": "Authorize",
+          "actor": "HR",
+          "guard": {
+            "op": "and",
+            "args": [
+              {
+                "op": "not",
+                "args": [
+                  {
+                    "field": "finished"
+                  }
+                ]
+              },
+              {
+                "field": "identity"
+              },
+              {
+                "op": "not",
+                "args": [
+                  {
+                    "field": "authorized"
+                  }
+                ]
+              }
+            ]
+          },
+          "enabled": true,
+          "changes": [
+            {
+              "field": "authorized",
+              "from": false,
+              "to": true
+            }
+          ]
+        }
+      ],
+      "final": {
+        "identity": true,
+        "authorized": true,
+        "account": false,
+        "equipment": false,
+        "finished": false
+      }
+    },
+    "completion": null
+  },
+  "repairs": [
+    {
+      "name": "Order IT before Facilities and guard closure",
+      "patches": [
+        {
+          "action": "Provision",
+          "guard": {
+            "op": "and",
+            "args": [
+              {
+                "field": "authorized"
+              },
+              {
+                "op": "not",
+                "args": [
+                  {
+                    "field": "finished"
+                  }
+                ]
+              },
+              {
+                "op": "not",
+                "args": [
+                  {
+                    "field": "account"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "action": "Finish",
+          "guard": {
+            "op": "and",
+            "args": [
+              {
+                "op": "not",
+                "args": [
+                  {
+                    "field": "finished"
+                  }
+                ]
+              },
+              {
+                "field": "identity"
+              },
+              {
+                "field": "authorized"
+              },
+              {
+                "field": "account"
+              },
+              {
+                "field": "equipment"
+              }
+            ]
+          }
+        }
+      ],
+      "changes": [
+        "Provision if (authorized and not finished and not account)",
+        "Finish if (not finished and identity and authorized and account and equipment)"
+      ],
+      "blocked": [
+        "ReadyBeforeFinish"
+      ],
+      "remaining": [],
+      "added": [],
+      "viable": true,
+      "result": {
+        "classification": "VERIFIED_WITHIN_MODEL",
+        "exhaustive": true,
+        "bounds": {
+          "states": 10000,
+          "depth": 32,
+          "transitions": 100000,
+          "findings": 12
+        },
+        "cuts": [],
+        "states": 6,
+        "discovered": 6,
+        "transitions": 5,
+        "duplicates": 0,
+        "peak": 1,
+        "depth": 5,
+        "findings": [],
+        "omitted": 0,
+        "stranded": 0,
+        "deadlocks": 0,
+        "deadlock": null,
+        "completion": {
+          "initial": {
+            "identity": false,
+            "authorized": false,
+            "account": false,
+            "equipment": false,
+            "finished": false
+          },
+          "steps": [
+            {
+              "id": "Identify",
+              "actor": "HR",
+              "guard": {
+                "op": "and",
+                "args": [
+                  {
+                    "op": "not",
+                    "args": [
+                      {
+                        "field": "finished"
+                      }
+                    ]
+                  },
+                  {
+                    "op": "not",
+                    "args": [
+                      {
+                        "field": "identity"
+                      }
+                    ]
+                  }
+                ]
+              },
+              "enabled": true,
+              "changes": [
+                {
+                  "field": "identity",
+                  "from": false,
+                  "to": true
+                }
+              ]
+            },
+            {
+              "id": "Authorize",
+              "actor": "HR",
+              "guard": {
+                "op": "and",
+                "args": [
+                  {
+                    "op": "not",
+                    "args": [
+                      {
+                        "field": "finished"
+                      }
+                    ]
+                  },
+                  {
+                    "field": "identity"
+                  },
+                  {
+                    "op": "not",
+                    "args": [
+                      {
+                        "field": "authorized"
+                      }
+                    ]
+                  }
+                ]
+              },
+              "enabled": true,
+              "changes": [
+                {
+                  "field": "authorized",
+                  "from": false,
+                  "to": true
+                }
+              ]
+            },
+            {
+              "id": "Provision",
+              "actor": "IT",
+              "guard": {
+                "op": "and",
+                "args": [
+                  {
+                    "field": "authorized"
+                  },
+                  {
+                    "op": "not",
+                    "args": [
+                      {
+                        "field": "finished"
+                      }
+                    ]
+                  },
+                  {
+                    "op": "not",
+                    "args": [
+                      {
+                        "field": "account"
+                      }
+                    ]
+                  }
+                ]
+              },
+              "enabled": true,
+              "changes": [
+                {
+                  "field": "account",
+                  "from": false,
+                  "to": true
+                }
+              ]
+            },
+            {
+              "id": "Equip",
+              "actor": "Facilities",
+              "guard": {
+                "op": "and",
+                "args": [
+                  {
+                    "op": "not",
+                    "args": [
+                      {
+                        "field": "finished"
+                      }
+                    ]
+                  },
+                  {
+                    "field": "account"
+                  },
+                  {
+                    "op": "not",
+                    "args": [
+                      {
+                        "field": "equipment"
+                      }
+                    ]
+                  }
+                ]
+              },
+              "enabled": true,
+              "changes": [
+                {
+                  "field": "equipment",
+                  "from": false,
+                  "to": true
+                }
+              ]
+            },
+            {
+              "id": "Finish",
+              "actor": "Automation",
+              "guard": {
+                "op": "and",
+                "args": [
+                  {
+                    "op": "not",
+                    "args": [
+                      {
+                        "field": "finished"
+                      }
+                    ]
+                  },
+                  {
+                    "field": "identity"
+                  },
+                  {
+                    "field": "authorized"
+                  },
+                  {
+                    "field": "account"
+                  },
+                  {
+                    "field": "equipment"
+                  }
+                ]
+              },
+              "enabled": true,
+              "changes": [
+                {
+                  "field": "finished",
+                  "from": false,
+                  "to": true
+                }
+              ]
+            }
+          ],
+          "final": {
+            "identity": true,
+            "authorized": true,
+            "account": true,
+            "equipment": true,
+            "finished": true
+          }
+        }
+      }
+    },
+    {
+      "name": "Require all prerequisites",
+      "patches": [
+        {
+          "action": "Finish",
+          "guard": {
+            "op": "and",
+            "args": [
+              {
+                "op": "not",
+                "args": [
+                  {
+                    "field": "finished"
+                  }
+                ]
+              },
+              {
+                "field": "identity"
+              },
+              {
+                "field": "authorized"
+              },
+              {
+                "field": "account"
+              },
+              {
+                "field": "equipment"
+              }
+            ]
+          }
+        }
+      ],
+      "changes": [
+        "Finish if (not finished and identity and authorized and account and equipment)"
+      ],
+      "blocked": [
+        "ReadyBeforeFinish"
+      ],
+      "remaining": [],
+      "added": [],
+      "viable": false,
+      "result": {
+        "classification": "VERIFIED_WITHIN_MODEL",
+        "exhaustive": true,
+        "bounds": {
+          "states": 10000,
+          "depth": 32,
+          "transitions": 100000,
+          "findings": 12
+        },
+        "cuts": [],
+        "states": 3,
+        "discovered": 3,
+        "transitions": 2,
+        "duplicates": 0,
+        "peak": 1,
+        "depth": 2,
+        "findings": [],
+        "omitted": 0,
+        "stranded": 3,
+        "deadlocks": 1,
+        "deadlock": {
+          "initial": {
+            "identity": false,
+            "authorized": false,
+            "account": false,
+            "equipment": false,
+            "finished": false
+          },
+          "steps": [
+            {
+              "id": "Identify",
+              "actor": "HR",
+              "guard": {
+                "op": "and",
+                "args": [
+                  {
+                    "op": "not",
+                    "args": [
+                      {
+                        "field": "finished"
+                      }
+                    ]
+                  },
+                  {
+                    "op": "not",
+                    "args": [
+                      {
+                        "field": "identity"
+                      }
+                    ]
+                  }
+                ]
+              },
+              "enabled": true,
+              "changes": [
+                {
+                  "field": "identity",
+                  "from": false,
+                  "to": true
+                }
+              ]
+            },
+            {
+              "id": "Authorize",
+              "actor": "HR",
+              "guard": {
+                "op": "and",
+                "args": [
+                  {
+                    "op": "not",
+                    "args": [
+                      {
+                        "field": "finished"
+                      }
+                    ]
+                  },
+                  {
+                    "field": "identity"
+                  },
+                  {
+                    "op": "not",
+                    "args": [
+                      {
+                        "field": "authorized"
+                      }
+                    ]
+                  }
+                ]
+              },
+              "enabled": true,
+              "changes": [
+                {
+                  "field": "authorized",
+                  "from": false,
+                  "to": true
+                }
+              ]
+            }
+          ],
+          "final": {
+            "identity": true,
+            "authorized": true,
+            "account": false,
+            "equipment": false,
+            "finished": false
+          }
+        },
+        "completion": null
+      }
+    },
+    {
+      "name": "Disable closure",
+      "patches": [
+        {
+          "action": "Finish",
+          "guard": false
+        }
+      ],
+      "changes": [
+        "Finish if false"
+      ],
+      "blocked": [
+        "ReadyBeforeFinish"
+      ],
+      "remaining": [],
+      "added": [],
+      "viable": false,
+      "result": {
+        "classification": "VERIFIED_WITHIN_MODEL",
+        "exhaustive": true,
+        "bounds": {
+          "states": 10000,
+          "depth": 32,
+          "transitions": 100000,
+          "findings": 12
+        },
+        "cuts": [],
+        "states": 3,
+        "discovered": 3,
+        "transitions": 2,
+        "duplicates": 0,
+        "peak": 1,
+        "depth": 2,
+        "findings": [],
+        "omitted": 0,
+        "stranded": 3,
+        "deadlocks": 1,
+        "deadlock": {
+          "initial": {
+            "identity": false,
+            "authorized": false,
+            "account": false,
+            "equipment": false,
+            "finished": false
+          },
+          "steps": [
+            {
+              "id": "Identify",
+              "actor": "HR",
+              "guard": {
+                "op": "and",
+                "args": [
+                  {
+                    "op": "not",
+                    "args": [
+                      {
+                        "field": "finished"
+                      }
+                    ]
+                  },
+                  {
+                    "op": "not",
+                    "args": [
+                      {
+                        "field": "identity"
+                      }
+                    ]
+                  }
+                ]
+              },
+              "enabled": true,
+              "changes": [
+                {
+                  "field": "identity",
+                  "from": false,
+                  "to": true
+                }
+              ]
+            },
+            {
+              "id": "Authorize",
+              "actor": "HR",
+              "guard": {
+                "op": "and",
+                "args": [
+                  {
+                    "op": "not",
+                    "args": [
+                      {
+                        "field": "finished"
+                      }
+                    ]
+                  },
+                  {
+                    "field": "identity"
+                  },
+                  {
+                    "op": "not",
+                    "args": [
+                      {
+                        "field": "authorized"
+                      }
+                    ]
+                  }
+                ]
+              },
+              "enabled": true,
+              "changes": [
+                {
+                  "field": "authorized",
+                  "from": false,
+                  "to": true
+                }
+              ]
+            }
+          ],
+          "final": {
+            "identity": true,
+            "authorized": true,
+            "account": false,
+            "equipment": false,
+            "finished": false
+          }
+        },
+        "completion": null
+      }
+    },
+    {
+      "name": "Remove IT wait",
+      "patches": [
+        {
+          "action": "Provision",
+          "guard": {
+            "op": "and",
+            "args": [
+              {
+                "field": "authorized"
+              },
+              {
+                "op": "not",
+                "args": [
+                  {
+                    "field": "finished"
+                  }
+                ]
+              },
+              {
+                "op": "not",
+                "args": [
+                  {
+                    "field": "account"
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ],
+      "changes": [
+        "Provision if (authorized and not finished and not account)"
+      ],
+      "blocked": [],
+      "remaining": [
+        "ReadyBeforeFinish"
+      ],
+      "added": [],
+      "viable": false,
+      "result": {
+        "classification": "VIOLATION_FOUND",
+        "exhaustive": true,
+        "bounds": {
+          "states": 10000,
+          "depth": 32,
+          "transitions": 100000,
+          "findings": 12
+        },
+        "cuts": [],
+        "states": 6,
+        "discovered": 6,
+        "transitions": 5,
+        "duplicates": 0,
+        "peak": 2,
+        "depth": 4,
+        "findings": [
+          {
+            "id": "ReadyBeforeFinish",
+            "initial": {
+              "identity": false,
+              "authorized": false,
+              "account": false,
+              "equipment": false,
+              "finished": false
+            },
+            "steps": [
+              {
+                "id": "Identify",
+                "actor": "HR",
+                "guard": {
+                  "op": "and",
+                  "args": [
+                    {
+                      "op": "not",
+                      "args": [
+                        {
+                          "field": "finished"
+                        }
+                      ]
+                    },
+                    {
+                      "op": "not",
+                      "args": [
+                        {
+                          "field": "identity"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                "enabled": true,
+                "changes": [
+                  {
+                    "field": "identity",
+                    "from": false,
+                    "to": true
+                  }
+                ]
+              },
+              {
+                "id": "Finish",
+                "actor": "Automation",
+                "guard": {
+                  "op": "and",
+                  "args": [
+                    {
+                      "op": "not",
+                      "args": [
+                        {
+                          "field": "finished"
+                        }
+                      ]
+                    },
+                    {
+                      "field": "identity"
+                    },
+                    {
+                      "op": "not",
+                      "args": [
+                        {
+                          "field": "authorized"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                "enabled": true,
+                "changes": [
+                  {
+                    "field": "finished",
+                    "from": false,
+                    "to": true
+                  }
+                ]
+              }
+            ],
+            "final": {
+              "identity": true,
+              "authorized": false,
+              "account": false,
+              "equipment": false,
+              "finished": true
+            }
+          }
+        ],
+        "omitted": 0,
+        "stranded": 5,
+        "deadlocks": 1,
+        "deadlock": {
+          "initial": {
+            "identity": false,
+            "authorized": false,
+            "account": false,
+            "equipment": false,
+            "finished": false
+          },
+          "steps": [
+            {
+              "id": "Identify",
+              "actor": "HR",
+              "guard": {
+                "op": "and",
+                "args": [
+                  {
+                    "op": "not",
+                    "args": [
+                      {
+                        "field": "finished"
+                      }
+                    ]
+                  },
+                  {
+                    "op": "not",
+                    "args": [
+                      {
+                        "field": "identity"
+                      }
+                    ]
+                  }
+                ]
+              },
+              "enabled": true,
+              "changes": [
+                {
+                  "field": "identity",
+                  "from": false,
+                  "to": true
+                }
+              ]
+            },
+            {
+              "id": "Authorize",
+              "actor": "HR",
+              "guard": {
+                "op": "and",
+                "args": [
+                  {
+                    "op": "not",
+                    "args": [
+                      {
+                        "field": "finished"
+                      }
+                    ]
+                  },
+                  {
+                    "field": "identity"
+                  },
+                  {
+                    "op": "not",
+                    "args": [
+                      {
+                        "field": "authorized"
+                      }
+                    ]
+                  }
+                ]
+              },
+              "enabled": true,
+              "changes": [
+                {
+                  "field": "authorized",
+                  "from": false,
+                  "to": true
+                }
+              ]
+            },
+            {
+              "id": "Provision",
+              "actor": "IT",
+              "guard": {
+                "op": "and",
+                "args": [
+                  {
+                    "field": "authorized"
+                  },
+                  {
+                    "op": "not",
+                    "args": [
+                      {
+                        "field": "finished"
+                      }
+                    ]
+                  },
+                  {
+                    "op": "not",
+                    "args": [
+                      {
+                        "field": "account"
+                      }
+                    ]
+                  }
+                ]
+              },
+              "enabled": true,
+              "changes": [
+                {
+                  "field": "account",
+                  "from": false,
+                  "to": true
+                }
+              ]
+            },
+            {
+              "id": "Equip",
+              "actor": "Facilities",
+              "guard": {
+                "op": "and",
+                "args": [
+                  {
+                    "op": "not",
+                    "args": [
+                      {
+                        "field": "finished"
+                      }
+                    ]
+                  },
+                  {
+                    "field": "account"
+                  },
+                  {
+                    "op": "not",
+                    "args": [
+                      {
+                        "field": "equipment"
+                      }
+                    ]
+                  }
+                ]
+              },
+              "enabled": true,
+              "changes": [
+                {
+                  "field": "equipment",
+                  "from": false,
+                  "to": true
+                }
+              ]
+            }
+          ],
+          "final": {
+            "identity": true,
+            "authorized": true,
+            "account": true,
+            "equipment": true,
+            "finished": false
+          }
+        },
+        "completion": null
+      }
+    }
+  ],
+  "ms": 0.3083069999999992,
+  "created": "2026-12-17T12:26:19.395Z"
+}

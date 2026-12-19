@@ -1,0 +1,18 @@
+Counterpath · onboarding
+Example process
+2026-12-17T12:26:19.395Z
+Engine 0.1.0
+Run 71d5dcdcb11d16b0673283dd34acab062f6bf4a6fa845d5f4c29d0a563128f1a
+Model SHA-256 cd9b14fd973b1e198abdf4bff0d91fd585a65558fbc0e363bba3156641d68e7f
+VIOLATION_FOUND
+4 states / 3 transitions / 1 deadlocks
+Exhaustive true · {"states":10000,"depth":32,"transitions":100000,"findings":12}
+Valid completion unreachable
+A premature close can race HR authorization. After authorization, the legacy close path is disabled.
+ReadyBeforeFinish v1 (finished implies (identity and authorized and account and equipment))
+ReadyBeforeFinish · HR / Identify → Automation / Finish
+Order IT before Facilities and guard closure · VERIFIED_WITHIN_MODEL · 0 deadlocks · completion witnessed true
+Require all prerequisites · VERIFIED_WITHIN_MODEL · 1 deadlocks · completion witnessed false
+Disable closure · VERIFIED_WITHIN_MODEL · 1 deadlocks · completion witnessed false
+Remove IT wait · VIOLATION_FOUND · 1 deadlocks · completion witnessed false
+Reproducible model evidence only. No production changes.

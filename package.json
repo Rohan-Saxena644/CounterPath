@@ -10,7 +10,10 @@
   "scripts": {
     "test": "vitest run",
     "check": "tsc --noEmit",
-    "example": "node scripts/example.ts"
+    "example": "node scripts/example.ts",
+    "verify:evidence": "node scripts/verify.ts",
+    "export:examples": "node scripts/export.ts",
+    "demo:context": "node scripts/context-demo.ts"
   },
   "dependencies": {
     "@forge/api": "8.6.1",

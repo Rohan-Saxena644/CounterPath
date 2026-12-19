@@ -1,0 +1,21 @@
+Counterpath · procurement
+Example process
+2026-12-17T12:26:19.392Z
+Engine 0.1.0
+Run e449ea86db92153af161232a34d10d188258db8be63337f8ac85ca2cedf51e92
+Model SHA-256 90b549682b7040584e451271b8bd37272f0a2fc4208fbf7668c21201077db6e9
+VIOLATION_FOUND
+8 states / 8 transitions / 0 deadlocks
+Exhaustive true · {"states":10000,"depth":32,"transitions":100000,"findings":12}
+Valid completion reachable
+Submitted at revision 1. One material edit allowed.
+Security sign-off persists across edits. Retries, when modeled, occur at most once.
+Issue checks for any approval atomically.
+CurrentApproval v1 (issued implies (approved == revision))
+IndependentApproval v1 (issued implies (approver != requester))
+SingleIssue v1 (issued implies (count <= 1))
+CurrentApproval · Finance / Approve → Requester / Edit → Automation / Issue
+Check approval revision · VERIFIED_WITHIN_MODEL · 0 deadlocks · completion witnessed true
+Invalidate on edit · VERIFIED_WITHIN_MODEL · 0 deadlocks · completion witnessed true
+Disable issuance · VERIFIED_WITHIN_MODEL · 1 deadlocks · completion witnessed false
+Reproducible model evidence only. No production changes.

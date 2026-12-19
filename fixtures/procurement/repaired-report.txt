@@ -1,0 +1,22 @@
+Counterpath · procurement
+Example process
+2026-12-17T13:52:29.733Z
+Engine 0.1.0
+Run a61b1dc3b7648ae717fb5ea02a8ca3c059078ad8d49f26bb1a25a4383d7a0894
+Model SHA-256 7df0dce4c98fab78d01ae6cf09b0ce847eb9d2a06a1b28d183d3215ea98e2e3a
+Sandbox repair · Check approval revision
+Issue if ((not issued and (approved > 0)) and (approved == revision))
+Original · VIOLATION_FOUND · 8 states · 0 deadlocks
+Eliminated original witnesses · CurrentApproval
+VERIFIED_WITHIN_MODEL
+7 states / 7 transitions / 0 deadlocks
+Exhaustive true · {"states":10000,"depth":32,"transitions":100000,"findings":12}
+Valid completion reachable
+Baseline · Submitted at revision 1. One material edit allowed.
+Baseline · Security sign-off persists across edits. Retries, when modeled, occur at most once.
+Baseline · Issue checks for any approval atomically.
+Active repair · Check approval revision. Modified actions supersede baseline behavior.
+CurrentApproval v1 (issued implies (approved == revision))
+IndependentApproval v1 (issued implies (approver != requester))
+SingleIssue v1 (issued implies (count <= 1))
+Reproducible model evidence only. No production changes.

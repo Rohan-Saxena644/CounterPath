@@ -1,0 +1,1055 @@
+{
+  "id": "e449ea86db92153af161232a34d10d188258db8be63337f8ac85ca2cedf51e92",
+  "digest": "90b549682b7040584e451271b8bd37272f0a2fc4208fbf7668c21201077db6e9",
+  "version": "0.1.0",
+  "model": {
+    "schema": 1,
+    "id": "procurement",
+    "actors": [
+      "Requester",
+      "Finance",
+      "Automation"
+    ],
+    "domains": {
+      "amount": [
+        8000,
+        24000
+      ],
+      "revision": [
+        1,
+        2
+      ],
+      "approved": [
+        0,
+        1,
+        2
+      ],
+      "cached": [
+        0,
+        1,
+        2
+      ],
+      "issued": [
+        false,
+        true
+      ],
+      "reviewed": [
+        false,
+        true
+      ],
+      "count": [
+        0,
+        1,
+        2
+      ],
+      "requester": [
+        "Requester"
+      ],
+      "approver": [
+        "None",
+        "Finance",
+        "Requester"
+      ]
+    },
+    "initial": {
+      "amount": 8000,
+      "revision": 1,
+      "approved": 0,
+      "cached": 0,
+      "issued": false,
+      "reviewed": false,
+      "count": 0,
+      "requester": "Requester",
+      "approver": "None"
+    },
+    "actions": [
+      {
+        "id": "Approve",
+        "actor": "Finance",
+        "guard": {
+          "op": "and",
+          "args": [
+            {
+              "op": "not",
+              "args": [
+                {
+                  "field": "issued"
+                }
+              ]
+            },
+            {
+              "op": "!=",
+              "args": [
+                {
+                  "field": "approved"
+                },
+                {
+                  "field": "revision"
+                }
+              ]
+            }
+          ]
+        },
+        "set": {
+          "approved": {
+            "field": "revision"
+          },
+          "approver": "Finance"
+        }
+      },
+      {
+        "id": "Edit",
+        "actor": "Requester",
+        "guard": {
+          "op": "and",
+          "args": [
+            {
+              "op": "not",
+              "args": [
+                {
+                  "field": "issued"
+                }
+              ]
+            },
+            {
+              "op": "==",
+              "args": [
+                {
+                  "field": "revision"
+                },
+                1
+              ]
+            }
+          ]
+        },
+        "set": {
+          "amount": 24000,
+          "revision": 2
+        }
+      },
+      {
+        "id": "Issue",
+        "actor": "Automation",
+        "guard": {
+          "op": "and",
+          "args": [
+            {
+              "op": "not",
+              "args": [
+                {
+                  "field": "issued"
+                }
+              ]
+            },
+            {
+              "op": ">",
+              "args": [
+                {
+                  "field": "approved"
+                },
+                0
+              ]
+            }
+          ]
+        },
+        "set": {
+          "issued": true,
+          "count": 1
+        }
+      }
+    ],
+    "policies": [
+      {
+        "id": "CurrentApproval",
+        "version": 1,
+        "rule": {
+          "op": "implies",
+          "args": [
+            {
+              "field": "issued"
+            },
+            {
+              "op": "==",
+              "args": [
+                {
+                  "field": "approved"
+                },
+                {
+                  "field": "revision"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "id": "IndependentApproval",
+        "version": 1,
+        "rule": {
+          "op": "implies",
+          "args": [
+            {
+              "field": "issued"
+            },
+            {
+              "op": "!=",
+              "args": [
+                {
+                  "field": "approver"
+                },
+                {
+                  "field": "requester"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "id": "SingleIssue",
+        "version": 1,
+        "rule": {
+          "op": "implies",
+          "args": [
+            {
+              "field": "issued"
+            },
+            {
+              "op": "<=",
+              "args": [
+                {
+                  "field": "count"
+                },
+                1
+              ]
+            }
+          ]
+        }
+      }
+    ],
+    "complete": {
+      "field": "issued"
+    },
+    "assumptions": [
+      "Submitted at revision 1. One material edit allowed.",
+      "Security sign-off persists across edits. Retries, when modeled, occur at most once.",
+      "Issue checks for any approval atomically."
+    ],
+    "unknown": []
+  },
+  "request": {
+    "scenario": "procurement",
+    "options": {
+      "amount": 8000,
+      "edited": 24000,
+      "threshold": 20000,
+      "security": false,
+      "self": false,
+      "retry": false,
+      "split": false,
+      "circular": true
+    },
+    "depth": 32,
+    "rules": [],
+    "source": null
+  },
+  "provenance": null,
+  "result": {
+    "classification": "VIOLATION_FOUND",
+    "exhaustive": true,
+    "bounds": {
+      "states": 10000,
+      "depth": 32,
+      "transitions": 100000,
+      "findings": 12
+    },
+    "cuts": [],
+    "states": 8,
+    "discovered": 8,
+    "transitions": 8,
+    "duplicates": 1,
+    "peak": 3,
+    "depth": 3,
+    "findings": [
+      {
+        "id": "CurrentApproval",
+        "initial": {
+          "amount": 8000,
+          "revision": 1,
+          "approved": 0,
+          "cached": 0,
+          "issued": false,
+          "reviewed": false,
+          "count": 0,
+          "requester": "Requester",
+          "approver": "None"
+        },
+        "steps": [
+          {
+            "id": "Approve",
+            "actor": "Finance",
+            "guard": {
+              "op": "and",
+              "args": [
+                {
+                  "op": "not",
+                  "args": [
+                    {
+                      "field": "issued"
+                    }
+                  ]
+                },
+                {
+                  "op": "!=",
+                  "args": [
+                    {
+                      "field": "approved"
+                    },
+                    {
+                      "field": "revision"
+                    }
+                  ]
+                }
+              ]
+            },
+            "enabled": true,
+            "changes": [
+              {
+                "field": "approved",
+                "from": 0,
+                "to": 1
+              },
+              {
+                "field": "approver",
+                "from": "None",
+                "to": "Finance"
+              }
+            ]
+          },
+          {
+            "id": "Edit",
+            "actor": "Requester",
+            "guard": {
+              "op": "and",
+              "args": [
+                {
+                  "op": "not",
+                  "args": [
+                    {
+                      "field": "issued"
+                    }
+                  ]
+                },
+                {
+                  "op": "==",
+                  "args": [
+                    {
+                      "field": "revision"
+                    },
+                    1
+                  ]
+                }
+              ]
+            },
+            "enabled": true,
+            "changes": [
+              {
+                "field": "amount",
+                "from": 8000,
+                "to": 24000
+              },
+              {
+                "field": "revision",
+                "from": 1,
+                "to": 2
+              }
+            ]
+          },
+          {
+            "id": "Issue",
+            "actor": "Automation",
+            "guard": {
+              "op": "and",
+              "args": [
+                {
+                  "op": "not",
+                  "args": [
+                    {
+                      "field": "issued"
+                    }
+                  ]
+                },
+                {
+                  "op": ">",
+                  "args": [
+                    {
+                      "field": "approved"
+                    },
+                    0
+                  ]
+                }
+              ]
+            },
+            "enabled": true,
+            "changes": [
+              {
+                "field": "issued",
+                "from": false,
+                "to": true
+              },
+              {
+                "field": "count",
+                "from": 0,
+                "to": 1
+              }
+            ]
+          }
+        ],
+        "final": {
+          "amount": 24000,
+          "revision": 2,
+          "approved": 1,
+          "cached": 0,
+          "issued": true,
+          "reviewed": false,
+          "count": 1,
+          "requester": "Requester",
+          "approver": "Finance"
+        }
+      }
+    ],
+    "omitted": 0,
+    "stranded": 0,
+    "deadlocks": 0,
+    "deadlock": null,
+    "completion": {
+      "initial": {
+        "amount": 8000,
+        "revision": 1,
+        "approved": 0,
+        "cached": 0,
+        "issued": false,
+        "reviewed": false,
+        "count": 0,
+        "requester": "Requester",
+        "approver": "None"
+      },
+      "steps": [
+        {
+          "id": "Approve",
+          "actor": "Finance",
+          "guard": {
+            "op": "and",
+            "args": [
+              {
+                "op": "not",
+                "args": [
+                  {
+                    "field": "issued"
+                  }
+                ]
+              },
+              {
+                "op": "!=",
+                "args": [
+                  {
+                    "field": "approved"
+                  },
+                  {
+                    "field": "revision"
+                  }
+                ]
+              }
+            ]
+          },
+          "enabled": true,
+          "changes": [
+            {
+              "field": "approved",
+              "from": 0,
+              "to": 1
+            },
+            {
+              "field": "approver",
+              "from": "None",
+              "to": "Finance"
+            }
+          ]
+        },
+        {
+          "id": "Issue",
+          "actor": "Automation",
+          "guard": {
+            "op": "and",
+            "args": [
+              {
+                "op": "not",
+                "args": [
+                  {
+                    "field": "issued"
+                  }
+                ]
+              },
+              {
+                "op": ">",
+                "args": [
+                  {
+                    "field": "approved"
+                  },
+                  0
+                ]
+              }
+            ]
+          },
+          "enabled": true,
+          "changes": [
+            {
+              "field": "issued",
+              "from": false,
+              "to": true
+            },
+            {
+              "field": "count",
+              "from": 0,
+              "to": 1
+            }
+          ]
+        }
+      ],
+      "final": {
+        "amount": 8000,
+        "revision": 1,
+        "approved": 1,
+        "cached": 0,
+        "issued": true,
+        "reviewed": false,
+        "count": 1,
+        "requester": "Requester",
+        "approver": "Finance"
+      }
+    }
+  },
+  "repairs": [
+    {
+      "name": "Check approval revision",
+      "patches": [
+        {
+          "action": "Issue",
+          "guard": {
+            "op": "and",
+            "args": [
+              {
+                "op": "and",
+                "args": [
+                  {
+                    "op": "not",
+                    "args": [
+                      {
+                        "field": "issued"
+                      }
+                    ]
+                  },
+                  {
+                    "op": ">",
+                    "args": [
+                      {
+                        "field": "approved"
+                      },
+                      0
+                    ]
+                  }
+                ]
+              },
+              {
+                "op": "==",
+                "args": [
+                  {
+                    "field": "approved"
+                  },
+                  {
+                    "field": "revision"
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ],
+      "changes": [
+        "Issue if ((not issued and (approved > 0)) and (approved == revision))"
+      ],
+      "blocked": [
+        "CurrentApproval"
+      ],
+      "remaining": [],
+      "added": [],
+      "viable": true,
+      "result": {
+        "classification": "VERIFIED_WITHIN_MODEL",
+        "exhaustive": true,
+        "bounds": {
+          "states": 10000,
+          "depth": 32,
+          "transitions": 100000,
+          "findings": 12
+        },
+        "cuts": [],
+        "states": 7,
+        "discovered": 7,
+        "transitions": 7,
+        "duplicates": 1,
+        "peak": 3,
+        "depth": 3,
+        "findings": [],
+        "omitted": 0,
+        "stranded": 0,
+        "deadlocks": 0,
+        "deadlock": null,
+        "completion": {
+          "initial": {
+            "amount": 8000,
+            "revision": 1,
+            "approved": 0,
+            "cached": 0,
+            "issued": false,
+            "reviewed": false,
+            "count": 0,
+            "requester": "Requester",
+            "approver": "None"
+          },
+          "steps": [
+            {
+              "id": "Approve",
+              "actor": "Finance",
+              "guard": {
+                "op": "and",
+                "args": [
+                  {
+                    "op": "not",
+                    "args": [
+                      {
+                        "field": "issued"
+                      }
+                    ]
+                  },
+                  {
+                    "op": "!=",
+                    "args": [
+                      {
+                        "field": "approved"
+                      },
+                      {
+                        "field": "revision"
+                      }
+                    ]
+                  }
+                ]
+              },
+              "enabled": true,
+              "changes": [
+                {
+                  "field": "approved",
+                  "from": 0,
+                  "to": 1
+                },
+                {
+                  "field": "approver",
+                  "from": "None",
+                  "to": "Finance"
+                }
+              ]
+            },
+            {
+              "id": "Issue",
+              "actor": "Automation",
+              "guard": {
+                "op": "and",
+                "args": [
+                  {
+                    "op": "and",
+                    "args": [
+                      {
+                        "op": "not",
+                        "args": [
+                          {
+                            "field": "issued"
+                          }
+                        ]
+                      },
+                      {
+                        "op": ">",
+                        "args": [
+                          {
+                            "field": "approved"
+                          },
+                          0
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "op": "==",
+                    "args": [
+                      {
+                        "field": "approved"
+                      },
+                      {
+                        "field": "revision"
+                      }
+                    ]
+                  }
+                ]
+              },
+              "enabled": true,
+              "changes": [
+                {
+                  "field": "issued",
+                  "from": false,
+                  "to": true
+                },
+                {
+                  "field": "count",
+                  "from": 0,
+                  "to": 1
+                }
+              ]
+            }
+          ],
+          "final": {
+            "amount": 8000,
+            "revision": 1,
+            "approved": 1,
+            "cached": 0,
+            "issued": true,
+            "reviewed": false,
+            "count": 1,
+            "requester": "Requester",
+            "approver": "Finance"
+          }
+        }
+      }
+    },
+    {
+      "name": "Invalidate on edit",
+      "patches": [
+        {
+          "action": "Edit",
+          "guard": {
+            "op": "and",
+            "args": [
+              {
+                "op": "not",
+                "args": [
+                  {
+                    "field": "issued"
+                  }
+                ]
+              },
+              {
+                "op": "==",
+                "args": [
+                  {
+                    "field": "revision"
+                  },
+                  1
+                ]
+              }
+            ]
+          },
+          "set": {
+            "amount": 24000,
+            "revision": 2,
+            "approved": 0,
+            "cached": 0,
+            "approver": "None"
+          }
+        }
+      ],
+      "changes": [
+        "Edit if (not issued and (revision == 1)) → {\"amount\":24000,\"revision\":2,\"approved\":0,\"cached\":0,\"approver\":\"None\"}"
+      ],
+      "blocked": [
+        "CurrentApproval"
+      ],
+      "remaining": [],
+      "added": [],
+      "viable": true,
+      "result": {
+        "classification": "VERIFIED_WITHIN_MODEL",
+        "exhaustive": true,
+        "bounds": {
+          "states": 10000,
+          "depth": 32,
+          "transitions": 100000,
+          "findings": 12
+        },
+        "cuts": [],
+        "states": 6,
+        "discovered": 6,
+        "transitions": 6,
+        "duplicates": 1,
+        "peak": 2,
+        "depth": 3,
+        "findings": [],
+        "omitted": 0,
+        "stranded": 0,
+        "deadlocks": 0,
+        "deadlock": null,
+        "completion": {
+          "initial": {
+            "amount": 8000,
+            "revision": 1,
+            "approved": 0,
+            "cached": 0,
+            "issued": false,
+            "reviewed": false,
+            "count": 0,
+            "requester": "Requester",
+            "approver": "None"
+          },
+          "steps": [
+            {
+              "id": "Approve",
+              "actor": "Finance",
+              "guard": {
+                "op": "and",
+                "args": [
+                  {
+                    "op": "not",
+                    "args": [
+                      {
+                        "field": "issued"
+                      }
+                    ]
+                  },
+                  {
+                    "op": "!=",
+                    "args": [
+                      {
+                        "field": "approved"
+                      },
+                      {
+                        "field": "revision"
+                      }
+                    ]
+                  }
+                ]
+              },
+              "enabled": true,
+              "changes": [
+                {
+                  "field": "approved",
+                  "from": 0,
+                  "to": 1
+                },
+                {
+                  "field": "approver",
+                  "from": "None",
+                  "to": "Finance"
+                }
+              ]
+            },
+            {
+              "id": "Issue",
+              "actor": "Automation",
+              "guard": {
+                "op": "and",
+                "args": [
+                  {
+                    "op": "not",
+                    "args": [
+                      {
+                        "field": "issued"
+                      }
+                    ]
+                  },
+                  {
+                    "op": ">",
+                    "args": [
+                      {
+                        "field": "approved"
+                      },
+                      0
+                    ]
+                  }
+                ]
+              },
+              "enabled": true,
+              "changes": [
+                {
+                  "field": "issued",
+                  "from": false,
+                  "to": true
+                },
+                {
+                  "field": "count",
+                  "from": 0,
+                  "to": 1
+                }
+              ]
+            }
+          ],
+          "final": {
+            "amount": 8000,
+            "revision": 1,
+            "approved": 1,
+            "cached": 0,
+            "issued": true,
+            "reviewed": false,
+            "count": 1,
+            "requester": "Requester",
+            "approver": "Finance"
+          }
+        }
+      }
+    },
+    {
+      "name": "Disable issuance",
+      "patches": [
+        {
+          "action": "Issue",
+          "guard": false
+        }
+      ],
+      "changes": [
+        "Issue if false"
+      ],
+      "blocked": [
+        "CurrentApproval"
+      ],
+      "remaining": [],
+      "added": [],
+      "viable": false,
+      "result": {
+        "classification": "VERIFIED_WITHIN_MODEL",
+        "exhaustive": true,
+        "bounds": {
+          "states": 10000,
+          "depth": 32,
+          "transitions": 100000,
+          "findings": 12
+        },
+        "cuts": [],
+        "states": 5,
+        "discovered": 5,
+        "transitions": 5,
+        "duplicates": 1,
+        "peak": 2,
+        "depth": 2,
+        "findings": [],
+        "omitted": 0,
+        "stranded": 5,
+        "deadlocks": 1,
+        "deadlock": {
+          "initial": {
+            "amount": 8000,
+            "revision": 1,
+            "approved": 0,
+            "cached": 0,
+            "issued": false,
+            "reviewed": false,
+            "count": 0,
+            "requester": "Requester",
+            "approver": "None"
+          },
+          "steps": [
+            {
+              "id": "Edit",
+              "actor": "Requester",
+              "guard": {
+                "op": "and",
+                "args": [
+                  {
+                    "op": "not",
+                    "args": [
+                      {
+                        "field": "issued"
+                      }
+                    ]
+                  },
+                  {
+                    "op": "==",
+                    "args": [
+                      {
+                        "field": "revision"
+                      },
+                      1
+                    ]
+                  }
+                ]
+              },
+              "enabled": true,
+              "changes": [
+                {
+                  "field": "amount",
+                  "from": 8000,
+                  "to": 24000
+                },
+                {
+                  "field": "revision",
+                  "from": 1,
+                  "to": 2
+                }
+              ]
+            },
+            {
+              "id": "Approve",
+              "actor": "Finance",
+              "guard": {
+                "op": "and",
+                "args": [
+                  {
+                    "op": "not",
+                    "args": [
+                      {
+                        "field": "issued"
+                      }
+                    ]
+                  },
+                  {
+                    "op": "!=",
+                    "args": [
+                      {
+                        "field": "approved"
+                      },
+                      {
+                        "field": "revision"
+                      }
+                    ]
+                  }
+                ]
+              },
+              "enabled": true,
+              "changes": [
+                {
+                  "field": "approved",
+                  "from": 0,
+                  "to": 2
+                },
+                {
+                  "field": "approver",
+                  "from": "None",
+                  "to": "Finance"
+                }
+              ]
+            }
+          ],
+          "final": {
+            "amount": 24000,
+            "revision": 2,
+            "approved": 2,
+            "cached": 0,
+            "issued": false,
+            "reviewed": false,
+            "count": 0,
+            "requester": "Requester",
+            "approver": "Finance"
+          }
+        },
+        "completion": null
+      }
+    }
+  ],
+  "ms": 1.1862959999999987,
+  "created": "2026-12-17T12:26:19.392Z"
+}
