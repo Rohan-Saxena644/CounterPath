@@ -1,0 +1,112 @@
+1
+00:00:00,000 --> 00:00:07,000
+Your teams can follow every individual step.
+
+2
+00:00:08,000 --> 00:00:15,000
+And still produce an invalid outcome.
+
+3
+00:00:16,000 --> 00:00:24,000
+What if we could discover the failure before it happens?
+
+4
+00:00:25,000 --> 00:00:33,000
+Start with a purchase in a Jira test project.
+
+5
+00:00:34,000 --> 00:00:43,000
+Inspect the source. Confirm which review is mandatory.
+
+6
+00:00:44,000 --> 00:00:54,000
+Counterpath turns the confirmed requirement into an executable rule.
+
+7
+00:00:55,000 --> 00:01:05,000
+Now switch to the procurement example.
+
+8
+00:01:06,000 --> 00:01:16,000
+Each actor has actions. Guards determine when they can run.
+
+9
+00:01:17,000 --> 00:01:29,000
+Counterpath explores alternative orders and checks each state.
+
+10
+00:01:30,000 --> 00:01:38,000
+Finance approves revision 1 for $8,000.
+
+11
+00:01:39,000 --> 00:01:48,000
+The requester raises the amount to $24,000.
+
+12
+00:01:49,000 --> 00:01:59,000
+Automation issues revision 2 using revision 1 approval.
+
+13
+00:02:00,000 --> 00:02:09,000
+Every reported violation includes a replayable witness.
+
+14
+00:02:10,000 --> 00:02:20,000
+Disabling issuance stops the failure.
+
+15
+00:02:21,000 --> 00:02:31,000
+It also blocks legitimate completion.
+
+16
+00:02:32,000 --> 00:02:44,000
+Check the revision at commit. Run the model again.
+
+17
+00:02:45,000 --> 00:02:55,000
+Split authorization into a read and a commit.
+
+18
+00:02:56,000 --> 00:03:07,000
+An edit can arrive between those steps.
+
+19
+00:03:08,000 --> 00:03:19,000
+Check the cached revision as well as the current approval.
+
+20
+00:03:20,000 --> 00:03:29,000
+Switch to the employee onboarding example.
+
+21
+00:03:30,000 --> 00:03:37,000
+IT and Facilities can each wait for the other.
+
+22
+00:03:38,000 --> 00:03:44,000
+Change the ordering and check closure again.
+
+23
+00:03:45,000 --> 00:03:54,000
+One deterministic engine powers both examples.
+
+24
+00:03:55,000 --> 00:04:04,000
+Compare measured local results against a reference explorer.
+
+25
+00:04:05,000 --> 00:04:14,000
+Export the evidence and reproduce the result locally.
+
+26
+00:04:15,000 --> 00:04:19,000
+We test our software.
+
+27
+00:04:20,000 --> 00:04:24,000
+Now let’s test how our teams work.
+
+28
+00:04:25,000 --> 00:04:29,000
+COUNTERPATH
+Find the failure before your team lives through it.

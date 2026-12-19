@@ -1,0 +1,13 @@
+# Judging evidence
+
+The [rules](https://codegeist2026.devpost.com/rules) weight all five criteria equally. The entry target is Apps for Business Teams. No prediction is attached to this table.
+
+|Criterion|Implemented and demonstrable locally|Evidence|Screenshot needed|Gap and next check|
+|---|---|---|---|---|
+|Technology 20%|Search, typed predicates and replay|tests/engine.test.ts, benchmarks/results.json|Hosted procurement result seen privately. Capture a clean frame.|Hosted repair comparison and live Jira import|
+|Design 20%|Step controls, repair cards and model differences|tests/ui.test.ts, tests/library-ui.test.ts and tests/connected-ui.test.ts|Replay at edit and issuance|Browser layout, keyboard and contrast review|
+|Impact 20%|Stale approval and stalled onboarding|fixtures reports|Blocked vs useful repair|Test with a real operations user|
+|Innovation 20%|Interleavings, source-confirmed dependency, safe completion search|tests/context.test.ts, tests/repairs.test.ts and tests/variants.test.ts|Same request before and after mapping|Real Graph blocker and refresh|
+|Presentation 20%|Example path, text evidence and timed demo plan|demo files and CLI replay|Opening and closing frames|Record, verify, publish with consent|
+
+Entry gates still open include production Forge installation, valid distribution URL, independent tenant test, actual screenshots, English video on public YouTube and Devpost submission. Claim each bonus only after recording the relevant live invocation. For Graph, capture a supported blocker altering the model. For Rovo and MCP, capture actual tool history, arguments, ID and corresponding UI result. No Marketplace submission planned.
