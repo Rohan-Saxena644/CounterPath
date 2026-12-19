@@ -11,9 +11,12 @@
     "test": "vitest run",
     "check": "tsc --noEmit",
     "example": "node scripts/example.ts",
+    "dev": "vite static/counterpath-ui --base ./",
+    "build": "vite build static/counterpath-ui --base ./ --outDir preview && node scripts/preview.ts",
     "benchmark": "node benchmarks/run.ts",
     "verify:evidence": "node scripts/verify.ts",
     "export:examples": "node scripts/export.ts",
+    "verify:local": "npm run check && npm test && npm run build && node scripts/preview-smoke.mjs && npm run verify:evidence -- fixtures/procurement/evidence.json && npm run verify:evidence -- fixtures/onboarding/evidence.json && npm run verify:evidence -- fixtures/procurement/review-evidence.json && npm run verify:evidence -- fixtures/procurement/repaired-evidence.json",
     "demo:context": "node scripts/context-demo.ts"
   },
   "dependencies": {
