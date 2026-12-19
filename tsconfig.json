@@ -1,0 +1,27 @@
+{
+  "compilerOptions": {
+    "target": "ES2023",
+    "lib": ["ES2023", "DOM", "DOM.Iterable"],
+    "module": "ESNext",
+    "moduleResolution": "bundler",
+    "rewriteRelativeImportExtensions": true,
+    "rootDir": ".",
+    "outDir": "dist/ts",
+    "strict": true,
+    "noUnusedLocals": true,
+    "resolveJsonModule": true,
+    "skipLibCheck": true,
+    "jsx": "react-jsx",
+    "types": ["node", "vite/client"],
+    "paths": { "@transport": ["./static/counterpath-ui/src/local.ts"] }
+  },
+  "include": [
+    "src",
+    "scripts",
+    "benchmarks/*.ts",
+    "static/counterpath-ui/src",
+    "static/counterpath-ui/*.ts",
+    "tests"
+  ],
+  "exclude": ["src/index.ts", "static/counterpath-ui/src/forge.ts"]
+}

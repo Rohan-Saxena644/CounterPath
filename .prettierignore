@@ -1,0 +1,4 @@
+static/counterpath-ui/preview/
+static/counterpath-ui/dist/
+fixtures/
+benchmarks/results.json

@@ -1,0 +1,17 @@
+node_modules/
+**/dist/
+**/preview/
+.env*
+!.env.example
+*.log
+.forge/
+coverage/
+demo/assets/*.mp4
+*.webm
+*.local.*
+.aws/
+.codex/
+.agents/
+*.pem
+*.key
+demo/*.mp4
