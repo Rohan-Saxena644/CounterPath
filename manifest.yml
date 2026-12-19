@@ -1,0 +1,97 @@
+modules:
+  jira:globalPage:
+    - key: counterpath
+      resource: workbench
+      resolver:
+        function: resolver
+      title: Counterpath
+      layout: blank
+  function:
+    - key: resolver
+      handler: index.handler
+    - key: verify-example
+      handler: index.verifyExample
+    - key: witness-example
+      handler: index.witnessExample
+    - key: repair-example
+      handler: index.repairExample
+  rovo:agent:
+    - key: investigator
+      name: Counterpath Investigator
+      description: Inspect deterministic example workflows and explain reproducible
+        policy violations.
+      prompt: |
+        Always call the appropriate action before answering. Only procurement and onboarding examples are supported.
+        Give the run ID, exact classification, assumptions and actual steps. Label examples explicitly.
+        Never infer production safety or permissions. Report unavailable results honestly.
+        Compare deadlocks and valid completion as well as safety. Never perform real workflow changes.
+      actions:
+        - verify-workflow
+        - get-counterexample
+        - evaluate-repair
+  rovo:mcp:
+    - key: counterpath-tools
+      name: Counterpath
+      tools:
+        - verify-workflow
+        - get-counterexample
+        - evaluate-repair
+  action:
+    - key: verify-workflow
+      name: Verify workflow
+      function: verify-example
+      actionVerb: GET
+      description: Verify workflow in a read-only Counterpath example. No site data is read.
+      inputs:
+        scenario:
+          title: Example process
+          type: string
+          required: true
+          description: Either procurement or onboarding in lowercase.
+    - key: get-counterexample
+      name: Get counterexample
+      function: witness-example
+      actionVerb: GET
+      description: Get counterexample in a read-only Counterpath example. No site data
+        is read.
+      inputs:
+        scenario:
+          title: Example process
+          type: string
+          required: true
+          description: Either procurement or onboarding in lowercase.
+    - key: evaluate-repair
+      name: Evaluate candidate repairs
+      function: repair-example
+      actionVerb: GET
+      description: Evaluate candidate repairs in a read-only Counterpath example. No
+        site data is read.
+      inputs:
+        scenario:
+          title: Example process
+          type: string
+          required: true
+          description: Either procurement or onboarding in lowercase.
+resources:
+  - key: workbench
+    path: static/counterpath-ui/dist
+app:
+  rovo:
+    tag: cpath
+    description: Verify example workflows, replay policy violations and compare sandbox repairs
+    keywords: [workflow, verification, counterexample, repair]
+  runtime:
+    name: nodejs24.x
+  compatibility:
+    jira:
+      required: true
+    confluence:
+      required: false
+  id: ari:cloud:ecosystem::app/70e997da-7793-43ea-b246-8b1a1b8066c9
+permissions:
+  scopes:
+    - read:jira-work
+    - read:workflow:jira
+    - read:page:confluence
+    - read:graph:issue:jira
+    - storage:app

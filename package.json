@@ -13,6 +13,7 @@
     "example": "node scripts/example.ts",
     "dev": "vite static/counterpath-ui --base ./",
     "build": "vite build static/counterpath-ui --base ./ --outDir preview && node scripts/preview.ts",
+    "build:forge": "tsc -p tsconfig.forge.json && vite build static/counterpath-ui --mode forge --base ./",
     "benchmark": "node benchmarks/run.ts",
     "verify:evidence": "node scripts/verify.ts",
     "export:examples": "node scripts/export.ts",
