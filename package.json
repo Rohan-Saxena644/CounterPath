@@ -13,11 +13,16 @@
     "example": "node scripts/example.ts",
     "dev": "vite static/counterpath-ui --base ./",
     "build": "vite build static/counterpath-ui --base ./ --outDir preview && node scripts/preview.ts",
+    "format": "prettier --write src tests static/counterpath-ui/src static/counterpath-ui/*.ts benchmarks/*.ts scripts/*.ts scripts/*.mjs package.json tsconfig*.json",
     "build:forge": "tsc -p tsconfig.forge.json && vite build static/counterpath-ui --mode forge --base ./",
     "benchmark": "node benchmarks/run.ts",
     "verify:evidence": "node scripts/verify.ts",
     "export:examples": "node scripts/export.ts",
     "verify:local": "npm run check && npm test && npm run build && node scripts/preview-smoke.mjs && npm run verify:evidence -- fixtures/procurement/evidence.json && npm run verify:evidence -- fixtures/onboarding/evidence.json && npm run verify:evidence -- fixtures/procurement/review-evidence.json && npm run verify:evidence -- fixtures/procurement/repaired-evidence.json",
+    "forge:setup": "node scripts/forge-setup.ts",
+    "forge:doctor": "node scripts/forge-doctor.ts",
+    "verify:bundle": "npm run build:forge && node --experimental-vm-modules scripts/check-bundle.mjs",
+    "verify:forge": "npm run forge:doctor && npm run verify:local && npm run verify:bundle && forge lint",
     "demo:context": "node scripts/context-demo.ts"
   },
   "dependencies": {
