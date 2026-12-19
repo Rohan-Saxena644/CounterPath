@@ -8,6 +8,10 @@ Counterpath searches finite models of business processes, replays failures and c
 
 **Development status** · Local workbench and model checker tested. The Forge build passes with the official SDKs. Counterpath is registered. Version 2.0.0 is installed in Jira on a Forge development demo site. The procurement example ran in Jira and exposed stale approval on revision 2. Live work item imports and a production installation link are still pending. [Current gates](docs/PROJECT_STATUS.md) · [Forge setup](docs/ATLASSIAN_INTEGRATION.md)
 
+![Local example showing the amount changing after Finance approved revision 1](demo/screenshots/trace-2.png)
+
+[Compare a revision-aware repair](demo/screenshots/repair-good.png) · [Walkthrough and reproduction guide](demo/edit-plan.md)
+
 ## Try it
 
 Use a current Node 24 or 26 release and npm. Both builds passed on Node 24.24.0. Benchmarks used Node 26.13.1.

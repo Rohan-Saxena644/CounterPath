@@ -2,7 +2,7 @@
 
 **We test our software. Now let's test how our teams work.**
 
-Draft for Apps for Business Teams. Publication is blocked pending a production installation link, hosted tests and public YouTube URL. Remove any unsupported integration claim before submitting.
+Draft for Apps for Business Teams. Publication is blocked pending a production installation link, hosted tests and public YouTube URL. Follow the [release checklist](SUBMISSION_CHECKLIST.md) and remove any unsupported integration claim before submitting.
 
 ## Inspiration
 

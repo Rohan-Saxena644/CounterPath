@@ -18,8 +18,8 @@ for i in "${!lengths[@]}"; do
   streams+="[v$i]"
 done
 filters+="${streams}concat=n=9:v=1:a=0,subtitles=$captions:force_style='FontName=DejaVu Sans,FontSize=16,BorderStyle=3,Outline=1,Shadow=0,MarginV=18,BackColour=&H40000000'[out]"
-ffmpeg -n "${inputs[@]}" -filter_complex "$filters" -map '[out]' -an -c:v libx264 -crf 18 -movflags +faststart Counterpath.mp4
-ffprobe -v error -show_streams -show_format -of json Counterpath.mp4 | node -e '
+ffmpeg -n "${inputs[@]}" -filter_complex "$filters" -map '[out]' -an -c:v libx264 -crf 18 -movflags +faststart Counterpath-live.mp4
+ffprobe -v error -show_streams -show_format -of json Counterpath-live.mp4 | node -e '
 const {streams,format}=JSON.parse(require("fs").readFileSync(0,"utf8"))
 const [v]=streams
 if(streams.length!==1||v.codec_type!=="video"||v.width!==1920||v.height!==1080||!(format.duration>=269&&format.duration<271))process.exit(1)

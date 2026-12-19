@@ -1,6 +1,6 @@
-# Silent walkthrough · planned 4 minutes 30 seconds
+# Optional hosted cut · 4 minutes 30 seconds
 
-Every row is a recording requirement. No footage has been captured. Captions are provisional. Label the example switch explicitly. Verify all visible identifiers are synthetic.
+The existing Firefox walkthrough follows [timeline.py](timeline.py) and [walkthrough.srt](walkthrough.srt). The separate plan below calls for nine new screen recordings. These live clips are still pending. Verify all visible identifiers are synthetic.
 
 |File|Time|Seconds|Picture and action|
 |---|---|---:|---|

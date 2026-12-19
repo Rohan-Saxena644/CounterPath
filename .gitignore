@@ -15,3 +15,7 @@ demo/assets/*.mp4
 *.pem
 *.key
 demo/*.mp4
+
+# Private local demo capture workspace
+/demo/assets/local/
+/demo/__pycache__/

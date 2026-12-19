@@ -1,0 +1,175 @@
+1
+00:00:00,000 --> 00:00:05,000
+What if an $8,000 approval could authorize a $24,000 purchase?
+
+2
+00:00:05,000 --> 00:00:12,000
+Counterpath runs inside Jira. This example tests a purchase before anyone issues it.
+
+3
+00:00:12,000 --> 00:00:18,000
+Finance approved revision 1. Automation issued revision 2.
+
+4
+00:00:18,000 --> 00:00:25,000
+Follow the same engine in the local workbench. Start with procurement.
+
+5
+00:00:25,000 --> 00:00:31,000
+These sample responses let us test a dependency without touching a real project.
+
+6
+00:00:31,000 --> 00:00:37,000
+The sample request links to a security review and a purchasing policy.
+
+7
+00:00:37,000 --> 00:00:43,000
+A link alone creates no rule. The process owner confirms the requirement.
+
+8
+00:00:43,000 --> 00:00:49,000
+Now security review is required for purchases of $20,000 or more.
+
+9
+00:00:49,000 --> 00:00:55,000
+At $24,000 the new rule exposes a second failure. Security never reviewed the purchase.
+
+10
+00:00:55,000 --> 00:01:01,000
+At $12,000 the review rule no longer applies. The stale approval still matters.
+
+11
+00:01:01,000 --> 00:01:07,000
+Back in the base model, every issued purchase must match its approved revision.
+
+12
+00:01:07,000 --> 00:01:13,000
+Run verification to explore reachable states across different action orders.
+
+13
+00:01:13,000 --> 00:01:20,000
+Eight states and eight transitions. One short sequence breaks the rule.
+
+14
+00:01:20,000 --> 00:01:26,000
+Start at revision 1. The requester needs $8,000 and has no approval yet.
+
+15
+00:01:26,000 --> 00:01:32,000
+Finance approves the request. Counterpath records the approved revision.
+
+16
+00:01:32,000 --> 00:01:39,000
+The requester triples the amount. The revision changes, but approval stays at 1.
+
+17
+00:01:39,000 --> 00:01:47,000
+The guard only asks whether approval exists. Automation can issue the purchase.
+
+18
+00:01:47,000 --> 00:01:53,000
+Replay gives us a failing test case. Can we repair the process?
+
+19
+00:01:53,000 --> 00:02:00,000
+Try disabling issuance. The failure disappears, but so does every valid finish.
+
+20
+00:02:00,000 --> 00:02:06,000
+Even a correctly approved request gets stuck here. This repair fails the progress check.
+
+21
+00:02:06,000 --> 00:02:13,000
+Instead, require the approved revision to match the current revision at issuance.
+
+22
+00:02:13,000 --> 00:02:19,000
+Rechecking the sandbox finds seven states, no violations and no deadlocks.
+
+23
+00:02:19,000 --> 00:02:25,000
+A legitimate purchase can still finish. The original workflow stays untouched.
+
+24
+00:02:25,000 --> 00:02:31,000
+What if automation reads approval now and commits the purchase later?
+
+25
+00:02:31,000 --> 00:02:37,000
+Split the action into two steps. Automation remembers revision 1.
+
+26
+00:02:37,000 --> 00:02:43,000
+An edit can now happen between the read and the commit.
+
+27
+00:02:43,000 --> 00:02:49,000
+The cached decision is stale when automation commits.
+
+28
+00:02:49,000 --> 00:02:55,000
+Our first repair blocks that sequence. A new search still finds another failure.
+
+29
+00:02:55,000 --> 00:03:02,000
+Finance approves again. The current approval is correct, but the cached copy is still old.
+
+30
+00:03:02,000 --> 00:03:08,000
+Clearing the approval and its cached copy after an edit stops both races.
+
+31
+00:03:08,000 --> 00:03:14,000
+Switch to onboarding. IT and Facilities each wait for the other team.
+
+32
+00:03:14,000 --> 00:03:20,000
+One path closes onboarding before the employee has an account or equipment.
+
+33
+00:03:20,000 --> 00:03:26,000
+Another path reaches a deadlock after HR authorizes the hire.
+
+34
+00:03:26,000 --> 00:03:31,000
+Guarding closure alone leaves the circular wait intact.
+
+35
+00:03:31,000 --> 00:03:36,000
+Let IT create the account first, then require all prerequisites at closure.
+
+36
+00:03:36,000 --> 00:03:42,000
+The engine now finds a legal five-step path to completion.
+
+37
+00:03:42,000 --> 00:03:48,000
+Save both procurement models and compare their verified results.
+
+38
+00:03:48,000 --> 00:03:54,000
+The comparison shows the changed guard alongside the effect on reachability.
+
+39
+00:03:54,000 --> 00:04:00,000
+We explored 131,072 states locally. The median was 1.26 seconds over three runs.
+
+40
+00:04:00,000 --> 00:04:06,000
+Export the exact model, assumptions, bounds and steps behind a result.
+
+41
+00:04:06,000 --> 00:04:12,000
+The replay command independently checks the exported witness and reproduces the failure.
+
+42
+00:04:12,000 --> 00:04:17,000
+One finite model connects an explicit rule to a failure, a repair and its evidence.
+
+43
+00:04:17,000 --> 00:04:23,000
+Find the failure before your team lives through it.
+
+44
+00:04:23,000 --> 00:04:30,000
+We test our software. Now let’s test how our teams work.
