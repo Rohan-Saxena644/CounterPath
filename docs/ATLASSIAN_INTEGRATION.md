@@ -52,7 +52,7 @@ This checks local prerequisites, tests, both builds, the backend webpack bundle 
 
 Forge CLI 16.2.0 reads the root tsconfig.json for ts-loader. It must allow JavaScript output. The type-check scripts use --noEmit or tsconfig.forge.json separately. Server code uses the package.json imports #core/* and #backend/* so direct Node execution and Forge webpack resolve the same TypeScript files.
 
-Run `npm run verify:bundle` for an offline regression check with the installed CLI on Linux. scripts/check-bundle.mjs uses the CLI's internal Node webpack configuration and verifies the compiled exports, example trace and repair. Revisit it if the CLI changes. The command rebuilds Custom UI, then scripts/forge-ui-smoke.mjs loads it with Node 24 experimental VM modules and jsdom. The host bridge and identity are simulated. Only the resolver and UI bundles are real. Runtime wrapper downloads, archive upload and live execution still require an actual authorized deployment.
+Run `npm run verify:bundle` for an offline regression check with the installed CLI on Linux. scripts/check-bundle.mjs uses the CLI's internal Node webpack configuration and verifies the compiled exports, example trace and repair. Revisit it if the CLI changes. The command rebuilds Custom UI, then scripts/forge-ui-smoke.mjs loads it with Node 24 experimental VM modules and jsdom. It steps through procurement, applies both a blocking and a viable repair, selects the onboarding deadlock and rechecks four JSON downloads. The host bridge, download target and identity are simulated. Only the resolver and UI bundles are real. Runtime wrapper downloads, archive upload and live execution still require an actual authorized deployment.
 
 ### Manifest compatibility
 

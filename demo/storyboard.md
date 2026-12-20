@@ -1,4 +1,18 @@
-# Optional hosted cut · 4 minutes 30 seconds
+# Counterpath submission cut · 2 minutes 50 seconds
+
+See [English captions](submission.srt) and [render instructions](edit-plan.md). The shorter edit preserves normal reading speed by cutting shots and rewriting captions.
+
+|Start|What the viewer sees|Source|
+|---|---|---|
+|0:00|Finance approves $8,000 and automation issues $24,000|Opening graphic and cropped Jira development screenshot|
+|0:12|Eight states lead to a three-action failure|Local Firefox procurement example|
+|0:42|Disable issuance versus matching revisions|Local sandbox repair comparison|
+|1:08|Cached approval survives a later approval|Local split read and commit model|
+|1:39|A confirmed requirement adds a second violation|Synthetic links and amounts|
+|2:03|A circular wait, then a five-action completion|Local onboarding example|
+|2:25|Measured search, exported JSON, evidence replay and scope|Local benchmark, browser export, CLI output and graphics|
+
+## Optional hosted cut · 4 minutes 30 seconds
 
 The existing Firefox walkthrough follows [timeline.py](timeline.py) and [walkthrough.srt](walkthrough.srt). The separate plan below calls for nine new screen recordings. These live clips are still pending. Verify all visible identifiers are synthetic.
 

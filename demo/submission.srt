@@ -1,0 +1,131 @@
+1
+00:00:00,000 --> 00:00:05,000
+Could an $8,000 approval authorize a $24,000 purchase?
+
+2
+00:00:05,000 --> 00:00:12,000
+Counterpath lets operations teams test these scenarios inside Jira.
+
+3
+00:00:12,000 --> 00:00:18,000
+Our rule is simple. Finance must approve the exact revision we issue.
+
+4
+00:00:18,000 --> 00:00:23,000
+Run verification to try different orders of human and automated actions.
+
+5
+00:00:23,000 --> 00:00:29,000
+Eight reachable states. Eight transitions. One three-step failure.
+
+6
+00:00:29,000 --> 00:00:33,000
+Finance approves $8,000 on revision 1.
+
+7
+00:00:33,000 --> 00:00:37,000
+The amount rises to $24,000. Approval stays on revision 1.
+
+8
+00:00:37,000 --> 00:00:42,000
+Automation only checks for an approval. It issues revision 2.
+
+9
+00:00:42,000 --> 00:00:47,000
+Can we stop that sequence and still let valid orders through?
+
+10
+00:00:47,000 --> 00:00:52,000
+Disabling issuance removes the violation.
+
+11
+00:00:52,000 --> 00:00:57,000
+It also creates a deadlock. Even approved orders get stuck.
+
+12
+00:00:57,000 --> 00:01:02,000
+Try a different guard. Compare the revisions at issuance.
+
+13
+00:01:02,000 --> 00:01:08,000
+All seven states pass. No deadlocks. A valid order can finish.
+
+14
+00:01:08,000 --> 00:01:13,000
+Now let automation read the approval before it commits.
+
+15
+00:01:13,000 --> 00:01:17,000
+Automation saves a copy of approval 1.
+
+16
+00:01:17,000 --> 00:01:21,000
+The requester edits the amount in between.
+
+17
+00:01:21,000 --> 00:01:25,000
+Automation acts on the stale copy.
+
+18
+00:01:25,000 --> 00:01:29,000
+The revision check blocks this path. Another still fails.
+
+19
+00:01:29,000 --> 00:01:34,000
+Finance approves again, but automation still holds revision 1.
+
+20
+00:01:34,000 --> 00:01:39,000
+Clear the approval and its copy on edit. Both races disappear.
+
+21
+00:01:39,000 --> 00:01:45,000
+What if a purchase also needs security review? Try a sample Jira link.
+
+22
+00:01:45,000 --> 00:01:51,000
+The link becomes a rule only when the process owner confirms it.
+
+23
+00:01:51,000 --> 00:01:57,000
+At $24,000, skipping review breaks a second rule. The threshold is $20,000.
+
+24
+00:01:57,000 --> 00:02:03,000
+At $12,000, only the stale approval remains. The same engine checks both.
+
+25
+00:02:03,000 --> 00:02:08,000
+In onboarding, IT and Facilities wait for each other.
+
+26
+00:02:08,000 --> 00:02:13,000
+After HR approval, neither team can act. The process stalls.
+
+27
+00:02:13,000 --> 00:02:19,000
+Let IT go first and require every prerequisite before closing.
+
+28
+00:02:19,000 --> 00:02:25,000
+Counterpath finds a valid five-step path to completion.
+
+29
+00:02:25,000 --> 00:02:31,000
+131,072 states in 1.26 seconds. That’s the median of three local runs.
+
+30
+00:02:31,000 --> 00:02:36,000
+Export the model, its assumptions, search bounds and failing steps.
+
+31
+00:02:36,000 --> 00:02:41,000
+The replay command checks each step and reproduces the violation.
+
+32
+00:02:41,000 --> 00:02:45,000
+Results apply to the model and its bounds.
+
+33
+00:02:45,000 --> 00:02:50,000
+We test our software. Now let’s test how our teams work.

@@ -6,7 +6,7 @@ import gi
 gi.require_version("Gst","1.0")
 gi.require_version("GstPbutils","1.0")
 from gi.repository import Gst, GstPbutils
-from timeline import SHOTS, CHAPTERS
+from timeline import SHOTS, CHAPTERS, SHORT_SHOTS, SHORT_CHAPTERS
 Gst.init(None)
 HERE=Path(__file__).resolve().parent
 CAP=HERE/'assets/local'
@@ -59,18 +59,21 @@ def mark(c,x,y,scale):
         color(c,'FFFFFF')
         c.stroke()
     c.restore()
-def section(t):
-    return max(i for i,(start,_) in enumerate(CHAPTERS) if start<=t)
+def section(t, chapters):
+    return max(i for i,(start,_) in enumerate(chapters) if start<=t)
 def srt_time(t):
     return f'00:{t//60:02}:{t%60:02},000'
-def make_srt():
-    previous=0
-    with (HERE/'walkthrough.srt').open('w') as srt:
-        for i,(end,_,_,_,caption) in enumerate(SHOTS,1):
-            assert end>previous
-            if i > 1: srt.write('\n')
-            srt.write(f'{i}\n{srt_time(previous)} --> {srt_time(end)}\n{caption}\n')
-            previous=end
+def captions(shots):
+    previous = 0
+    cues = []
+    for i, (end, _, _, _, caption) in enumerate(shots, 1):
+        if end <= previous or not caption.strip():
+            raise ValueError(f"Invalid cue {i}")
+        cues.append(f"{i}\n{srt_time(previous)} --> {srt_time(end)}\n{caption}\n")
+        previous = end
+    return "\n".join(cues)
+
+
 def surface():
     return cairo.ImageSurface(cairo.FORMAT_RGB24,W,H)
 def ease(t):
@@ -149,10 +152,10 @@ def base_image(name,rect,output,hosted):
     c.get_source().set_filter(cairo.FILTER_BILINEAR)
     c.paint()
     return shot
-def frame(t,start,shot,old,current):
+def frame(t,start,shot,old,current,chapters,duration):
     end,name,view,focus,caption=shot
     local=t-start
-    n=section(start)
+    n=section(start,chapters)
     result=surface()
     c=cairo.Context(result)
     mix=ease(local/.24)
@@ -184,7 +187,7 @@ def frame(t,start,shot,old,current):
     c.restore()
     mark(c,57,23,.78)
     text(c,'Counterpath',120,58,34,LIGHT,True)
-    text(c,f'{n+1:02}   /   {CHAPTERS[n][1]}',398,58,30,'BDD5F6')
+    text(c,f'{n+1:02}   /   {chapters[n][1]}',398,58,30,'BDD5F6')
     text(c,source(name),1857,57,24,TEAL if name=='hosted' else BLUE,True,'right')
     lines=textwrap.wrap(caption,width=82,break_long_words=False)
     if len(lines)>1:
@@ -196,10 +199,10 @@ def frame(t,start,shot,old,current):
     c.rectangle(0,1072,W,8)
     c.fill()
     color(c,'4189FF')
-    c.rectangle(0,1072,W*t/END,8)
+    c.rectangle(0,1072,W*t/duration,8)
     c.fill()
-    if t>END-.35:
-        color(c,BG,ease((t-END+.35)/.35))
+    if t>duration-.35:
+        color(c,BG,ease((t-duration+.35)/.35))
         c.paint()
     return result
 def encode(out):
@@ -226,17 +229,26 @@ def encode(out):
         if not msg or msg.type!=Gst.MessageType.EOS:
             raise RuntimeError(msg.parse_error() if msg else 'encode timeout')
     return send,finish
-def verify(path):
+def verify(path, duration=END, limit=300):
     info=GstPbutils.Discoverer.new(10*Gst.SECOND).discover_uri(path.resolve().as_uri())
     assert info.get_result()==GstPbutils.DiscovererResult.OK
     streams=info.get_video_streams()
     assert len(streams)==1 and not info.get_audio_streams()
     v=streams[0]
     assert (v.get_width(),v.get_height())==(W,H)
-    assert info.get_duration()==END*Gst.SECOND and END<300
-    print(f'Verified {W}×{H}, {END} seconds, one video stream and zero audio streams')
+    assert v.get_framerate_num() == FPS * v.get_framerate_denom() > 0
+    assert info.get_duration()==duration*Gst.SECOND and duration<limit
+    print(f'Verified {W}×{H}, {duration} seconds, one video stream and zero audio streams')
 def render(args):
-    make_srt()
+    shots, chapters = (SHORT_SHOTS, SHORT_CHAPTERS) if args.short else (SHOTS, CHAPTERS)
+    duration = shots[-1][0]
+    limit = 180 if args.short else 300
+    if duration >= limit:
+        raise ValueError(f"Edit must be under {limit} seconds")
+    if args.out is None:
+        args.out = HERE / ("Counterpath-Short.mp4" if args.short else "Counterpath.mp4")
+    srt = HERE / ("submission.srt" if args.short else "walkthrough.srt")
+    srt.write_text(captions(shots), encoding="utf-8")
     replay=subprocess.check_output(['npm','run','verify:evidence','--','demo/assets/local/counterpath.json'],cwd=HERE.parent,text=True)
     output=replay.strip().splitlines()[-1]
     assert output=='Reproduced VIOLATION_FOUND'
@@ -246,24 +258,26 @@ def render(args):
         send,finish=encode(args.out)
     old=None
     start=0
-    for i,shot in enumerate(SHOTS):
+    for i,shot in enumerate(shots):
         end,name,rect,focus,caption=shot
         current=base_image(name,rect,output,args.hosted)
         if args.proof:
-            proof=frame(start+2,start,shot,old,current)
-            proof.write_to_png(str(CAP/f'proof-{i:02}.png'))
+            proof=frame(start+2,start,shot,old,current,chapters,duration)
+            prefix = 'short' if args.short else 'proof'
+            proof.write_to_png(str(CAP/f'{prefix}-{i:02}.png'))
         else:
             print(f'{start:03}  {name}',flush=True)
             for j in range(start*FPS,end*FPS):
-                send(frame(j/FPS,start,shot,old,current),j)
+                send(frame(j/FPS,start,shot,old,current,chapters,duration),j)
         old=current
         start=end
     if not args.proof:
         finish()
-        verify(args.out)
+        verify(args.out, duration, limit)
 if __name__=='__main__':
     parser=argparse.ArgumentParser()
     parser.add_argument('--hosted',type=Path,required=True,help='Private 1920x1080 hosted screenshot in the documented layout')
-    parser.add_argument('--out',type=Path,default=HERE/'Counterpath.mp4')
+    parser.add_argument('--short', action='store_true', help='Render the sub-three-minute submission edit')
+    parser.add_argument('--out',type=Path)
     parser.add_argument('--proof',action='store_true',help='Render one proof frame per shot for manual inspection')
     render(parser.parse_args())

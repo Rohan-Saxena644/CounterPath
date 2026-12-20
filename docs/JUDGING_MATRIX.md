@@ -4,10 +4,10 @@ The [rules](https://codegeist2026.devpost.com/rules) weight all five criteria eq
 
 |Criterion|Implemented and demonstrable locally|Evidence|Visual evidence|Gap and next check|
 |---|---|---|---|---|
-|Technology 20%|Search, typed predicates and replay|tests/engine.test.ts, benchmarks/results.json|Hosted example still at 0:05|Hosted repair comparison and live Jira import|
+|Technology 20%|Search, typed predicates and replay|tests/engine.test.ts, scripts/forge-ui-smoke.mjs, benchmarks/results.json|Hosted example still at 0:05|Hosted repair comparison and live Jira import|
 |Design 20%|Step controls, repair cards and model differences|tests/ui.test.ts, tests/library-ui.test.ts and tests/connected-ui.test.ts|[Edit step](../demo/screenshots/trace-2.png)|Browser layout, keyboard and contrast review|
 |Impact 20%|Stale approval and stalled onboarding|fixtures reports|[Revision check](../demo/screenshots/repair-good.png)|Test with a real operations user|
 |Innovation 20%|Interleavings, source-confirmed dependency, safe completion search|tests/context.test.ts, tests/repairs.test.ts and tests/variants.test.ts|Same request before and after mapping|Real Graph blocker and refresh|
-|Presentation 20%|Example path, text evidence and silent 4:30 walkthrough|demo files and CLI replay|[Captions](../demo/walkthrough.srt) and local MP4|Record live context, review and publish with consent|
+|Presentation 20%|Example path, text evidence and silent 2:50 submission cut|demo files and CLI replay|[Captions](../demo/submission.srt) and local MP4|Record live context, review and publish with consent|
 
 Entry gates still open include production Forge installation, valid distribution URL, independent tenant test, signed-in import evidence, English video on public YouTube and Devpost submission. Claim each bonus only after recording the relevant live invocation. For Graph, capture a supported blocker altering the model. For Rovo and MCP, capture actual tool history, arguments, ID and corresponding UI result. No Marketplace submission planned.

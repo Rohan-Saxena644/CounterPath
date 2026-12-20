@@ -2,7 +2,9 @@
 
 **We test our software. Now let's test how our teams work.**
 
-Draft for Apps for Business Teams. Publication is blocked pending a production installation link, hosted tests and public YouTube URL. Follow the [release checklist](SUBMISSION_CHECKLIST.md) and remove any unsupported integration claim before submitting.
+**Apps for Business Teams** · Built on Atlassian Forge for Jira Cloud
+
+Counterpath finds the sequence of actions that lets an $8,000 approval authorize a $24,000 purchase. Replay the failure, change one guard and check whether a legitimate purchase can still finish.
 
 ## Inspiration
 
@@ -36,13 +38,16 @@ The local stretch benchmark reached 131,072 states and generated 1,114,112 trans
 
 Validate the installed experience, measure source coverage with operations teams, extend the supported workflow grammar and validate saved versions and permission rechecks on a test tenant.
 
-## Judge instructions pending validation
+## How to test Counterpath
 
-1. Insert the verified installation and YouTube links here before publication. Use a Jira Cloud test site with admin installation consent. Optional policy provenance requires Confluence on the same site.
-2. Open Apps → Counterpath. The initial example runs automatically. Click Play, then Test repairs. Compare Disable issuance with Check approval revision. Apply the revision check in the sandbox. Look for seven reachable states and a valid completion. Save both versions in Evidence center to compare their guards.
-3. Open Configure, enable split read and commit, enable a retry and run verification. Select another finding. Switch the process picker to Employee onboarding and inspect the deadlock.
-4. Export evidence and use the README replay command. No real workflows change.
-5. For connected testing use the sample setup and permission checklist in ATLASSIAN_INTEGRATION.md. State the exact verified data source in the final entry. Confirm one visible blocker as a security requirement. Compare against a model without review.
-6. If validated, ask Counterpath Investigator about obsolete approval in the procurement example. For MCP use Rovo Studio with verify-workflow and scenario procurement. Remove untested steps and bonus selections.
+A Jira Cloud site administrator can install Counterpath from the installation link supplied with the entry. Review the requested permissions and grant app access when prompted. The two built-in examples need no project setup, external account, Confluence page or agent configuration.
 
-Development installation only. Production access and bonus claims require separate verification.
+1. In Jira, open **Apps → Counterpath**. The procurement example runs automatically. Look for eight states, eight transitions and stale authorization. Press **Reset** and advance three steps to see the purchase change while the approved revision stays at 1.
+2. Choose **Test repairs → Disable issuance → Apply in sandbox**. The violation disappears, but the process can no longer finish.
+3. Choose **Run original model → Test repairs → Check approval revision → Apply in sandbox**. Expect seven states, zero deadlocks and a valid completion. These changes affect the model only.
+4. Switch to **Employee onboarding**, run verification and pick the second finding. IT and Facilities cannot proceed. Compare the ordering repair with a closure guard alone.
+5. **Export evidence** downloads JSON. To recheck it locally, use Node 24 in the [project repository](https://github.com/Rohan-Saxena644/CounterPath), run `npm ci`, then `npm run verify:evidence -- /path/to/counterpath.json`.
+
+For optional connected testing, use a test Jira issue with a visible security blocker. Enter its key in **Context explorer**. Leave the page ID and amount field blank. Load the issue, select the blocker and choose **Require selected review**. Run verification at the default amounts and compare the findings with and without the review. Inspect the source label to identify whether Jira REST or Teamwork Graph supplied the link. Policy page access additionally requires Confluence connected on the same site and permission to view the page.
+
+The silent video includes a hosted Jira example still, local workbench captures and explicitly labeled synthetic source data. The sample loader belongs to the standalone preview. In Jira, Context explorer reads accessible work items.

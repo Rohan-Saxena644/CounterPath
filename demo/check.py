@@ -1,12 +1,19 @@
 """Check the rendered walkthrough, including every frame and its presentation time."""
-import sys
+import argparse
 from pathlib import Path
 
-from render import END, FPS, Gst, HERE, verify
+from render import FPS, Gst, HERE, captions, verify
+from timeline import SHOTS, SHORT_SHOTS
 
 
-def check(path):
-    verify(path)
+def check(path, short=False):
+    shots = SHORT_SHOTS if short else SHOTS
+    duration = shots[-1][0]
+    sidecar = HERE / ("submission.srt" if short else "walkthrough.srt")
+    if sidecar.read_text(encoding="utf-8") != captions(shots):
+        raise ValueError(f"Captions differ from render timeline in {sidecar}")
+    print(f"Verified {len(shots)} caption cues against the timeline")
+    verify(path, duration, 180 if short else 300)
     pipeline = Gst.parse_launch(
         "filesrc name=source ! qtdemux ! vp9dec ! appsink name=frames sync=false max-buffers=2"
     )
@@ -31,12 +38,17 @@ def check(path):
             count += 1
     finally:
         pipeline.set_state(Gst.State.NULL)
-    if count != END * FPS:
-        raise ValueError(f"Expected {END * FPS} frames, decoded {count}")
+    if count != duration * FPS:
+        raise ValueError(f"Expected {duration * FPS} frames, decoded {count}")
     print(f"Decoded {count} frames at {FPS} fps with valid timestamps")
 
 
 if __name__ == "__main__":
     if not __debug__:
         raise RuntimeError("Run without Python optimization so metadata assertions are active")
-    check(Path(sys.argv[1]) if len(sys.argv) > 1 else HERE / "Counterpath.mp4")
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--short", action="store_true")
+    parser.add_argument("path", type=Path, nargs="?")
+    args = parser.parse_args()
+    default = "Counterpath-Short.mp4" if args.short else "Counterpath.mp4"
+    check(args.path or HERE / default, args.short)

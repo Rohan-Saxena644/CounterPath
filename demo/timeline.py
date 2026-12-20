@@ -53,3 +53,54 @@ SHOTS = [
     (263, 'repair-good', LAB, (850,414,536,76), 'Find the failure before your team lives through it.'),
     (270, 'end', None, None, 'We test our software. Now let’s test how our teams work.'),
 ]
+
+
+# The short edit reuses the same verified frames and camera geometry.
+# Keep independent timing so every caption can be read at normal speed.
+SHORT_CHAPTERS = [
+    (0, "One approval, two revisions"),
+    (12, "Replay the failure"),
+    (42, "Test two repairs"),
+    (68, "A hidden race"),
+    (99, "Confirm a dependency"),
+    (123, "Employee onboarding"),
+    (145, "Reproduce the result"),
+]
+# End time, original shot key (its end time), short caption.
+EDITS = [
+    (5, 5, "Could an $8,000 approval authorize a $24,000 purchase?"),
+    (12, 12, "Counterpath lets operations teams test these scenarios inside Jira."),
+    (18, 67, "Our rule is simple. Finance must approve the exact revision we issue."),
+    (23, 73, "Run verification to try different orders of human and automated actions."),
+    (29, 80, "Eight reachable states. Eight transitions. One three-step failure."),
+    (33, 92, "Finance approves $8,000 on revision 1."),
+    (37, 99, "The amount rises to $24,000. Approval stays on revision 1."),
+    (42, 107, "Automation only checks for an approval. It issues revision 2."),
+    (47, 113, "Can we stop that sequence and still let valid orders through?"),
+    (52, 120, "Disabling issuance removes the violation."),
+    (57, 126, "It also creates a deadlock. Even approved orders get stuck."),
+    (62, 133, "Try a different guard. Compare the revisions at issuance."),
+    (68, 139, "All seven states pass. No deadlocks. A valid order can finish."),
+    (73, 151, "Now let automation read the approval before it commits."),
+    (77, 157, "Automation saves a copy of approval 1."),
+    (81, 163, "The requester edits the amount in between."),
+    (85, 169, "Automation acts on the stale copy."),
+    (89, 175, "The revision check blocks this path. Another still fails."),
+    (94, 182, "Finance approves again, but automation still holds revision 1."),
+    (99, 188, "Clear the approval and its copy on edit. Both races disappear."),
+    (105, 37, "What if a purchase also needs security review? Try a sample Jira link."),
+    (111, 43, "The link becomes a rule only when the process owner confirms it."),
+    (117, 55, "At $24,000, skipping review breaks a second rule. The threshold is $20,000."),
+    (123, 61, "At $12,000, only the stale approval remains. The same engine checks both."),
+    (128, 194, "In onboarding, IT and Facilities wait for each other."),
+    (133, 206, "After HR approval, neither team can act. The process stalls."),
+    (139, 216, "Let IT go first and require every prerequisite before closing."),
+    (145, 222, "Counterpath finds a valid five-step path to completion."),
+    (151, 240, "131,072 states in 1.26 seconds. That’s the median of three local runs."),
+    (156, 246, "Export the model, its assumptions, search bounds and failing steps."),
+    (161, 252, "The replay command checks each step and reproduces the violation."),
+    (165, 257, "Results apply to the model and its bounds."),
+    (170, 270, "We test our software. Now let’s test how our teams work."),
+]
+_FRAMES = {end: (name, camera, focus) for end, name, camera, focus, _ in SHOTS}
+SHORT_SHOTS = [(end, *_FRAMES[key], caption) for end, key, caption in EDITS]

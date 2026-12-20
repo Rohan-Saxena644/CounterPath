@@ -10,7 +10,7 @@ Counterpath searches finite models of business processes, replays failures and c
 
 ![Local example showing the amount changing after Finance approved revision 1](demo/screenshots/trace-2.png)
 
-[Compare a revision-aware repair](demo/screenshots/repair-good.png) · [Walkthrough and reproduction guide](demo/edit-plan.md)
+[Compare a revision-aware repair](demo/screenshots/repair-good.png) · [2:50 walkthrough and reproduction guide](demo/edit-plan.md)
 
 ## Try it
 

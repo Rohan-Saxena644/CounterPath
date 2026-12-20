@@ -7,11 +7,9 @@ Watch Counterpath find the exact sequence, replay the failure and compare two re
 This silent walkthrough has English captions. It opens with a still of the example running in Jira on Forge development. The rest uses captures of the working local application with example processes and synthetic source data. Results apply to the specified finite models and bounds.
 
 00:00 One approval, two revisions
-00:25 Confirming a review requirement
-00:55 Exploring possible action orders
-01:20 Replaying stale approval
-01:47 Repairing the guard without blocking completion
-02:25 When automation caches approval
-03:08 Onboarding and circular waiting
-03:42 Comparing versions and replaying evidence
-04:17 Counterpath
+00:12 Replay the failure
+00:42 Test two repairs
+01:08 A hidden race
+01:39 Confirm a dependency
+02:03 Employee onboarding
+02:25 Reproduce the result
