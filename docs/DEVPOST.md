@@ -2,11 +2,17 @@
 
 [Watch the Counterpath demo on YouTube](https://youtu.be/ey2Dqj3e4XU)
 
-**We test our software. Now let's test how our teams work.**
+**Can an $8,000 approval authorize a $24,000 purchase? Counterpath helps teams replay the loophole in a Jira workflow model and test a fix that keeps valid purchases moving.**
 
 **Apps for Business Teams** · Built on Atlassian Forge for Jira Cloud
 
-Counterpath finds the sequence of actions that lets an $8,000 approval authorize a $24,000 purchase. Replay the failure, change one guard and check whether a legitimate purchase can still finish.
+**Built with** Atlassian Forge, Jira Cloud, React, TypeScript, Forge KVS, Jira REST API, Vite and Vitest.
+
+[Source code](https://github.com/Rohan-Saxena644/CounterPath)
+
+## How it uses Forge
+
+Counterpath runs as a Jira global page on Atlassian Forge. Its React interface calls Forge functions to verify workflow models. Those functions read Jira work items and workflows with the signed-in user's permissions. Forge storage keeps saved model versions for 30 days. The built-in examples work without importing any company data.
 
 ## Inspiration
 
@@ -28,7 +34,7 @@ The Forge source includes a Jira global page, user-context work item and workflo
 
 The question is prospective. Which possible schedules violate policy? Historical event logs, transition diagrams, configured approvals and AI explanations provide context. The distinctive interaction here is discovering an execution, changing the model and checking whether a proposed fix still permits legitimate progress. Every exported failure can be rechecked locally.
 
-## Challenges
+## Challenges we ran into
 
 The shortest route to a state may include an earlier policy failure. A longer route to the same state can be entirely valid. Our regression test caught a case where the second route exceeded the requested depth. The safe-path search now honors its own depth limit.
 
@@ -42,9 +48,9 @@ Validate the installed experience, measure source coverage with operations teams
 
 ## How to test Counterpath
 
-A Jira Cloud site administrator can install Counterpath from the installation link supplied with the entry. Review the requested permissions and grant app access when prompted. The two built-in examples need no project setup, external account, Confluence page or agent configuration.
+Open the installation link supplied with this entry as a Jira Cloud site administrator. Select your test site and Jira, review the permissions and install Counterpath. Grant access when prompted. Confluence is optional. The two built-in examples need no project setup, external account, Confluence page or agent configuration.
 
-1. In Jira, open **Apps → Counterpath**. The procurement example runs automatically. Look for eight states, eight transitions and stale authorization. Press **Reset** and advance three steps to see the purchase change while the approved revision stays at 1.
+1. In Jira, open **Apps → Counterpath**. The procurement example runs automatically. Look for eight states, eight transitions and stale authorization. Press **Reset**, then **Next** three times to see the purchase change while the approved revision stays at 1.
 2. Choose **Test repairs → Disable issuance → Apply in sandbox**. The violation disappears, but the process can no longer finish.
 3. Choose **Run original model → Test repairs → Check approval revision → Apply in sandbox**. Expect seven states, zero deadlocks and a valid completion. These changes affect the model only.
 4. Switch to **Employee onboarding**, run verification and pick the second finding. IT and Facilities cannot proceed. Compare the ordering repair with a closure guard alone.

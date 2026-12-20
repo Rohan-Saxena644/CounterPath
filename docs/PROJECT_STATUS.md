@@ -1,6 +1,6 @@
 # Counterpath · status on 20 December 2026
 
-**Phase 6 · The 2:50 submission edit and local release checks passed. Authenticated Forge verification passed in the owner’s terminal. Live Jira import succeeded. Teamwork Graph rejected the query. Production distribution remains open.** The owner deployed Counterpath 2.0.0 to Forge development on December 19. Forge production deployment succeeded for major version 2. Next enable external sharing, test the installation link and submit. Start with AGENTS.md, this file and ATLASSIAN_INTEGRATION.md. The current root is the project. Do not scaffold over it.
+**Phase 6 · The 2:50 submission edit and local release checks passed. Authenticated Forge verification passed in the owner’s terminal. Live Jira import succeeded. Teamwork Graph rejected the query. External sharing is enabled. Fresh installation remains unverified.** The owner deployed Counterpath 2.0.0 to Forge development on December 19. Forge production deployment succeeded for major version 2. Next test the installation link and submit. Start with AGENTS.md, this file and ATLASSIAN_INTEGRATION.md. The current root is the project. Do not scaffold over it.
 
 ## Resume in priority order
 
@@ -8,7 +8,7 @@
 2. Keep the registered manifest intact. The standalone @forge/manifest 13.11.0 schema rejects app.rovo. CLI 16.2.0 uses separate local processors and a server-side linter. Keep app.rovo per the current reference and passing authenticated lint. Both Rovo modules remain. See ATLASSIAN_INTEGRATION.md. The first 14 commits match the local origin/main tracking reference. The sandbox has a read-only .git. Do not repeat the history import.
 3. The Jira-only read passed. Test a confirmed REST blocker next. With owner consent connect optional Confluence on the same demo site per ATLASSIAN_INTEGRATION.md. Verify the signature Jira / Graph change, Confluence version refresh, KVS ownership and revoked access. Test native Rovo and MCP calls separately. Never count mocked responses as live usage. Treat this as the main deadline risk.
 4. Review layout in an actual browser and Forge iframe. The owner confirmed the first hosted view in Firefox. The video includes an app-only crop. Add a signed-in test clip if available. Test keyboard, responsive layout, downloads and storage in two accounts. Keep live data out of screenshots.
-5. Generate the distribution link and verify a fresh-site installation. Review demo/Counterpath-Short.mp4 and add signed-in evidence if available. Confirm public playback and finalize Devpost. The judge installation link is pending.
+5. Verify a fresh-site installation from the existing distribution link. Review demo/Counterpath-Short.mp4 and add signed-in evidence if available. Confirm public playback and finalize Devpost. Paste the entire signed URL into the judge access field. Keep it out of source control.
 
 Target internal completion Dec 22 at 21:00 IST. Official cutoff Dec 23 at 01:30 IST. Prioritize hosted validation and real Jira evidence over new templates, reduction or Marketplace publication. Bonus claims require live tests. No paid services or real workflow writes.
 
@@ -184,3 +184,19 @@ The owner’s subsequent `forge deploy list --environment production --since 1h`
 ### 20 December · distribution privacy notice
 
 The developer console screenshot confirms Jira is required, Confluence is optional and no installation link has been generated. Prepared PRIVACY.md against the manifest, import, pin and saved-version code. Selected data remains associated with an account hash for 30 days for versions and until removal or replacement for pins. Recommend declaring storage given the form's 24-hour guidance. The app has no automated personal data reporting integration. Review [Forge reporting requirements](https://developer.atlassian.com/platform/forge/user-privacy-guidelines/) before using personal data. `node_modules/.bin/prettier --check PRIVACY.md` and `git diff --check` passed. Documentation only. Owner review, publication, signed-out URL check, distribution save, independent installation and submission remain open.
+
+### 20 December · installation link received
+
+The owner saved Sharing with anyone and the personal data declaration as Yes. The signed installation URL supplied by the owner matches the app ID in manifest.yml and lists Jira and Confluence. The URL stays outside the repository. Reviewed the Codegeist rules and updated the Devpost draft, judge steps and release checklist. `git diff --check` passed, the two gallery files exist and a `git grep` check found no signature parameter in the updated docs. No runtime changes or external submission. Public YouTube playback, signed-out repository access, independent installation and Devpost receipt are unconfirmed.
+
+### 20 December · Devpost overview
+
+Prepared the 171-character pitch in DEVPOST.md and [Devpost thumbnail](../demo/devpost-thumbnail.png) using the demo's brand mark. Rendered with Cairo, reviewed the 324 × 216 gallery preview and checked the PNG with `ImageSurface.create_from_png` at 1500 × 1000 and 381,229 bytes. `git diff --check` passed. The owner has opened the overview form. Upload and submission remain unconfirmed.
+
+### 20 December · Devpost gallery
+
+Captured five local preview screens using Firefox and a temporary 1536 × 1024 configuration of demo/capture.py. `python3 /tmp/cp-gallery.py trace-3 repair-good repair-apply hire-stuck context-links` completed all five scenes. Numbered the PNGs in demo/devpost-gallery for upload. Cairo decoded each at 3:2 and each is below 5 MB. Reviewed the stale approval screen. All show examples and the dependency view uses synthetic data. Gallery upload, YouTube visibility, the independent install and final submission remain unconfirmed.
+
+### 20 December · submission form review
+
+Owner screenshots show five captioned gallery images and the Additional Info form populated for Apps for Business Teams, with the installation URL field filled and no bonus selected. The App ID matches manifest.yml. The screenshots show only the end of the URL. Fresh installation, public video visibility and submission receipt remain unconfirmed. Reviewed `git status --short --branch --untracked-files=all` and `git diff --check`. The pending changes are four documents, five gallery screenshots and the thumbnail. No runtime changes.
