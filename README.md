@@ -1,12 +1,14 @@
 # Counterpath
 
+[Watch the Counterpath demo on YouTube](https://youtu.be/ey2Dqj3e4XU)
+
 **We test our software. Now let's test how our teams work.**
 
 Finance approves $8,000. A requester edits the amount to $24,000. Automation sees an approval and issues the purchase. Each action passed its guard. The approval belongs to the wrong revision.
 
 Counterpath searches finite models of business processes, replays failures and compares proposed corrections. It asks whether a failure is possible and whether a repaired process still has a legitimate way to finish.
 
-**Development status** · Local workbench and model checker tested. The Forge build passes with the official SDKs. Counterpath is registered. Version 2.0.0 is installed in Jira on a Forge development demo site. The procurement example ran in Jira and exposed stale approval on revision 2. Live work item imports and a production installation link are still pending. [Current gates](docs/PROJECT_STATUS.md) · [Forge setup](docs/ATLASSIAN_INTEGRATION.md)
+**Development status** · Local workbench and model checker tested. The Forge build passes with the official SDKs. Counterpath is registered. Version 2.0.0 is installed in Jira on a Forge development demo site. The procurement example ran in Jira and exposed stale approval on revision 2. A live Jira import returned a work item, six transitions and one workflow definition. Teamwork Graph rejected the query. Production deployment succeeded for major version 2. Installation link testing is pending. [Current gates](docs/PROJECT_STATUS.md) · [Forge setup](docs/ATLASSIAN_INTEGRATION.md)
 
 ![Local example showing the amount changing after Finance approved revision 1](demo/screenshots/trace-2.png)
 

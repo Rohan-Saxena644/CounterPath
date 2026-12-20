@@ -1,5 +1,7 @@
 # Counterpath
 
+[Watch the Counterpath demo on YouTube](https://youtu.be/ey2Dqj3e4XU)
+
 **We test our software. Now let's test how our teams work.**
 
 **Apps for Business Teams** · Built on Atlassian Forge for Jira Cloud
@@ -20,7 +22,7 @@ In the procurement example, disabling issuance removes stale approvals and makes
 
 The React workbench uses a portable TypeScript engine. A typed predicate language describes policy, guards and finite assignments. The checker deduplicates semantic states, stores predecessor references and independently replays failures. A second search constructs policy-preserving paths. Reverse reachability finds states from which no valid completion remains possible.
 
-The Forge source includes a Jira global page, user-context work item and workflow readers, optional Confluence page provenance and a Teamwork Graph blocker query. A confirmed relationship adds a review requirement. Native Investigator and MCP actions delegate to the same example verification service. The procurement example ran in the Jira development installation. Connected reads, Rovo and MCP still need live validation.
+The Forge source includes a Jira global page, user-context work item and workflow readers, optional Confluence page provenance and a Teamwork Graph blocker query. A confirmed relationship adds a review requirement. Native Investigator and MCP actions delegate to the same example verification service. The procurement example ran in the Jira development installation. The development installation also read a Jira work item, six current transitions and one workflow definition. Teamwork Graph rejected the query in this test. The video demonstrates dependency mapping with synthetic data. Hosted Rovo and MCP calls remain unverified.
 
 ## What makes it different
 

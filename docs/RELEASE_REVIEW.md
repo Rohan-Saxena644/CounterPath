@@ -1,10 +1,10 @@
 # Forge release review · December 20, 2026
 
-The local checks passed. Public release remains blocked by authenticated validation and distribution. The greatest uncertainty is the behavior of connected sources and permissions on a real site.
+Authenticated verification passed in the owner’s terminal. Production distribution remains pending. The greatest uncertainty is the behavior of connected sources and permissions on a real site.
 
 |Severity|Source|Finding|Location|Description|Doc|Fix|
 |---|---|---|---|---|---|---|
-|Critical|general|Authenticated release check incomplete|`scripts/forge-doctor.ts:35-39`<br><pre><code>check(auth.status === 0, "Forge login check");</code></pre>|This workspace failed the CLI identity check. The prior successful Jira installation uses development.|[Distribution](https://developer.atlassian.com/platform/forge/distribute-your-apps/)|Run npm run verify:forge in the authenticated terminal. After approval deploy production, enable sharing and test the link from a fresh site.|
+|Critical|general|Production installation pending|`scripts/forge-doctor.ts:35-39`<br><pre><code>check(auth.status === 0, "Forge login check");</code></pre>|The owner passed the authenticated CLI check and lint. The confirmed installation uses development.|[Distribution](https://developer.atlassian.com/platform/forge/distribute-your-apps/)|Production major version 2 deployed successfully. Enable sharing and test the link from a fresh site.|
 |Warning|tests|Connected sources need a hosted check|`tests/forge-boundary.test.ts:7-12`<br><pre><code>requestTeamworkGraph: vi.fn(),</code></pre>|Mocked reads and storage do not establish live permission behavior.|[Live test plan](ATLASSIAN_INTEGRATION.md#authorized-live-test-plan)|Import a permitted test issue, verify an actual relationship and recheck a saved version after changing access. Record the observed source.|
 |Warning|resolver|Agent entry points have local coverage only|`src/index.ts:75`<br><pre><code>export const verifyExample = (payload: unknown) =&gt; tool("verify", payload);</code></pre>|The bundled examples run locally. The hosted action inputs and tool exposure are unconfirmed.|[Capability matrix](ATLASSIAN_INTEGRATION.md)|Test Investigator and the MCP tools separately before claiming those bonuses.|
 
